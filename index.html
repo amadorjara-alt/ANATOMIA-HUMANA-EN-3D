@@ -3,7 +3,7 @@
 *{box-sizing:border-box}body{margin:0;background:#0b131e;color:#edf2f7;font:15px system-ui}header,nav,article{padding:20px;background:#101c29}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #293b4b}strong{font-size:19px;flex:1}small,a,summary{color:#74ded1}small{letter-spacing:1.6px;font-weight:700;font-size:11px}main{display:grid;grid-template-columns:250px 1fr 307px;height:calc(100dvh - 82px)}nav,article{overflow:auto;scrollbar-width:thin;scrollbar-color:#406070 transparent}button,input,select{color:inherit;background:#1a2b3d;font:inherit;padding:10px;border:1px solid #304356;border-radius:9px;max-width:100%}button,select,summary{cursor:pointer}button:hover,.on{border-color:#64d6c4;background:#164445}nav>*{display:block;width:100%;margin-bottom:8px;text-align:left}nav button{background:transparent;border-color:transparent;padding:7px;margin:1px 0}nav small{margin-top:16px}section{min-width:0;position:relative;background:radial-gradient(ellipse,#354658,#162334 65%,#0b1420)}canvas{display:block;width:100%;height:100%;touch-action:none}footer,#msg{position:absolute;left:0;width:100%;text-align:center;bottom:10px}#msg{top:12px;bottom:auto;pointer-events:none;text-shadow:0 1px 4px black}p{color:#bfd0df;line-height:1.6}hr{border:1px solid #243447;margin:20px 0}h2{margin:10px 0}article button{margin:4px 0}details{font-size:13px;margin-top:18px}#list{display:contents}#list button{display:block;width:100%;text-align:left}#list button:before{content:'●';color:var(--c);margin-right:9px}#quiz{color:#91f2dc}#tip{position:absolute;pointer-events:none;background:#07121ee8;border-radius:6px;padding:6px} @media(max-width:900px){main{display:flex;flex-direction:column;height:auto}nav{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:5px;overflow:visible}nav>*{margin:0;min-width:0}nav small{display:none}#list{grid-column:1/-1;display:flex;overflow:auto}#list button{white-space:nowrap}section{height:57dvh}header{padding:10px;gap:5px}header small{display:none}strong{font-size:15px}button,select,input{padding:8px;font-size:14px}article{padding:15px}}
 section{padding:22px 0 49px}#msg{top:5px;font-size:13px}footer{bottom:5px}header strong{min-width:0}#tip{margin-top:22px}
 @media(max-width:420px){header{padding:6px}header strong{font-size:13px}header select,header button{font-size:13px;padding:6px}nav{padding:6px}section{height:59dvh}footer button{padding:7px}}
-#tools{position:absolute;top:0;left:0;right:0;padding:5px;display:flex;gap:4px;align-items:center}#tools[hidden]{display:none}#tools button{font-size:13px;padding:7px}#piece{flex:1;min-width:0;color:#91f2dc;font-weight:650;text-align:center;font-size:14px}section.inspect{padding-top:68px}section.inspect #msg{display:none}#tools{flex-wrap:wrap;justify-content:center}#piece{flex-basis:100%;line-height:18px}section.inspect #tip{display:none}#catalog{width:100%;margin-top:8px}#desc{margin:8px 0}#title{font-size:21px}#actions{display:flex;gap:6px;flex-wrap:wrap}#actions button{font-size:13px}#meta{color:#7fdbcf;font-size:13px}nav button.on{background:#164445}@media(max-width:900px){section.inspect{height:49dvh;min-height:285px}article{padding-top:10px}#title{margin:5px 0}#desc{line-height:1.45}}#stage{position:relative;height:clamp(250px,45dvh,475px);overflow:hidden}#stage #organ3{width:100%;height:100%;touch-action:none}#status3{position:absolute;top:4px;left:6px;color:#bfeee9;font-size:12px;pointer-events:none}#diagram #angles{display:flex;flex-wrap:wrap;gap:5px}#diagram #angles button{width:auto;margin:0;font-size:12px}#diagram label{display:flex;align-items:center;gap:6px;font-size:13px}#slice3{min-width:50px;flex:1;accent-color:#6fe9ce}#diagram details{margin-top:4px}#lab{overflow:auto}@media(max-width:760px){#stage{height:33dvh;min-height:190px}}</style>
+#tools{position:absolute;top:0;left:0;right:0;padding:5px;display:flex;gap:4px;align-items:center}#tools[hidden]{display:none}#tools button{font-size:13px;padding:7px}#piece{flex:1;min-width:0;color:#91f2dc;font-weight:650;text-align:center;font-size:14px}section.inspect{padding-top:68px}section.inspect #msg{display:none}#tools{flex-wrap:wrap;justify-content:center}#piece{flex-basis:100%;line-height:18px}section.inspect #tip{display:none}#catalog{width:100%;margin-top:8px}#desc{margin:8px 0}#title{font-size:21px}#actions{display:flex;gap:6px;flex-wrap:wrap}#actions button{font-size:13px}#meta{color:#7fdbcf;font-size:13px}nav button.on{background:#164445}@media(max-width:900px){section.inspect{height:49dvh;min-height:285px}article{padding-top:10px}#title{margin:5px 0}#desc{line-height:1.45}}#stage{position:relative;height:clamp(250px,45dvh,475px);overflow:hidden}#stage #organ3{width:100%;height:100%;touch-action:none}#status3{position:absolute;top:4px;left:6px;color:#bfeee9;font-size:12px;pointer-events:none}#diagram #angles{display:flex;flex-wrap:wrap;gap:5px}#diagram #angles button{width:auto;margin:0;font-size:12px}#diagram label{display:flex;align-items:center;gap:6px;font-size:13px}#slice3{min-width:50px;flex:1;accent-color:#6fe9ce}#diagram details{margin-top:4px}#lab{overflow:auto}@media(max-width:760px){#stage{height:33dvh;min-height:190px}}#diagram .viewport{position:relative;height:clamp(250px,45dvh,510px);overflow:hidden}#diagram .viewport b{position:absolute;top:0;left:4px;font:600 12px system-ui;pointer-events:none;text-shadow:0 1px 4px #000;color:#9ff3da}#diagram select{width:100%;margin:7px 0;font-size:14px}#diagram .buttons{display:flex;gap:4px;flex-wrap:wrap}#diagram .buttons button{margin:0;width:auto;font-size:12px}#diagram input{flex:1;min-width:0;accent-color:#75dccc}#diagram button:disabled{opacity:.46}#diagram .source{line-height:1.38}#parts{max-height:27dvh;overflow:auto}#parts button.on{border:1px solid #8ce6d5}@media(max-width:760px){#diagram .viewport{height:33dvh;min-height:210px}#diagram .source{font-size:11px}#diagram select{padding:6px}#diagram .buttons button{padding:6px}}</style>
 <header><small>ATLAS / 3D</small><strong>Anatomía humana</strong><select id="sex" aria-label="Cuerpo"><option value="female">Femenino</option><option value="male">Masculino</option></select><button id="quiz">Practicar</button></header>
 <main><nav><small>EXPLORACIÓN</small><select id="sys" aria-label="Sistema"></select><select id="unit" aria-label="Unidad"><option value="0">Todas las unidades</option><option value="1">I · Miembro superior, cuello y dorso</option><option value="2">II · Cabeza y neuroanatomía</option><option value="3">III · Tórax y abdomen</option><option value="4">IV · Pelvis y miembro inferior</option></select><input id="find" placeholder="Buscar en todo el atlas" aria-label="Buscar"><button id="home">↺ Vista completa</button><button id="shortcut" disabled>♡ Interior del corazón</button><small id="count"></small><div id="list"></div></nav>
 <section><div id="tools" hidden><div id="piece" aria-live="polite"></div><button id="return">← Volver</button><button id="prev" aria-label="Anterior">‹</button><button id="toggle">En contexto</button><button id="next" aria-label="Siguiente">›</button></div><canvas></canvas><div id="msg">Cargando anatomía 3D…</div><span id="tip" hidden></span><footer><button id="front">Frente</button> <button id="side">Perfil</button> <button id="back">Dorso</button> <button id="out">−</button> <button id="in">+</button></footer></section>
@@ -89,13 +89,15 @@ const anatomy=[
 let heartView
 function buildHeart(){
 const panel=document.createElement('div')
-panel.innerHTML='<div id="stage"><canvas id="organ3"></canvas><span id="status3"></span></div><label>Profundidad del corte <input type="range" id="slice3" min="0" max="100" value="48"></label><div id="angles"><button id="face3">Frente</button><button id="rear3">Posterior</button><button id="shell3">Exterior</button><button id="valves3">Solo válvulas</button></div><p id="hint3"></p><details><summary>Fuente del modelo</summary><p>BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank">CC BY-SA 2.1 Japón</a>. Referencia masculina común a ambas vistas. Conversión STL de <a target="_blank" href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">K. M. Moerman</a>. Reorientación, color y corte interactivo bajo la misma licencia. <a target="_blank" href="https://doi.org/10.1093/nar/gkn613">Mitsuhashi et al.</a></p></details>'
+panel.innerHTML='<div id="stage"><canvas id="organ3"></canvas><span id="status3"></span></div><label>Profundidad del corte <input type="range" id="slice3" min="0" max="100" value="48"></label><div id="angles"><button id="face3">Frente</button><button id="rear3">Posterior</button><button id="shell3">Exterior</button><button id="valves3">Solo válvulas</button></div><select id="single3" aria-label="Aislar pieza cardíaca"></select><p id="hint3"></p><details><summary>Fuente del modelo</summary><p>BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/" target="_blank">CC BY-SA 2.1 Japón</a>. Referencia masculina común a ambas vistas. Conversión STL de <a target="_blank" href="https://github.com/Kevin-Mattheus-Moerman/BodyParts3D">K. M. Moerman</a>. Reorientación, color y corte interactivo bajo la misma licencia. <a target="_blank" href="https://doi.org/10.1093/nar/gkn613">Mitsuhashi et al.</a></p></details>'
 const get=id=>panel.querySelector('#'+id),canvas=get('organ3'),sl=get('slice3'),scene3=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,2500),gpu=new T.WebGLRenderer({canvas,alpha:true,antialias:true}),control=new OrbitControls(cam,canvas),plane=new T.Plane(),objects=[]
 gpu.setPixelRatio(Math.min(devicePixelRatio,2));gpu.localClippingEnabled=true
 cam.position.z=345;control.minDistance=45;control.maxDistance=850
 scene3.add(cam,new T.HemisphereLight(0xfff3ec,0x988593,1.3))
 for(const [x,y,z,p,c] of [[-3,5,5,2.1,0xffe0d6],[4,1,2,1.05,0xdceaff],[1,3,-3,2,0xffcfc6]]){
 let l=new T.DirectionalLight(c,p);l.position.set(x,y,z);cam.add(l,l.target)}
+const one=get('single3');one.add(new Option('Aislar una pieza cardíaca…',''));for(const a of anatomy)one.add(new Option(a[1],a[0]))
+one.onchange=()=>{let a=anatomy.find(a=>String(a[0])===one.value);if(a){let val=one.value;if(a[3]!=null)showPart(a[3],a[4]);else{$('partName').textContent=a[1];$('explain').textContent='Endocardio, miocardio y epicardio constituyen la pared del corazón. El ventrículo izquierdo presenta el miocardio más grueso.'}one.value=val;only=false;sl.value=0;face();let obj=objects.find(o=>o.userData.entry===a);if(obj){let box=new T.Box3().setFromObject(obj);box.getCenter(control.target);cam.position.copy(control.target).add(new T.Vector3(0,0,Math.max(48,box.getSize(new T.Vector3()).length()*1.72)));control.update()}}else face();update()}
 let m=0,j=0,only=false,done=0,fail=0
 function draw(){
 if(!canvas.clientWidth||!canvas.clientHeight)return
@@ -110,7 +112,7 @@ function update(){
 let target=anatomy.some(a=>a[3]===m&&a[4]===j)
 for(let o of objects){
 const a=o.userData.entry,hot=a[3]===m&&a[4]===j
-o.visible=only?[7234,7235,7246].includes(a[0]):a[3]===undefined||a[3]===0||a[3]===m
+o.visible=one.value?String(a[0])===one.value:only?[7234,7235,7246].includes(a[0]):a[3]===undefined||a[3]===0||a[3]===m
 o.material.color.setHex(hot?0xffb85d:a[2]);o.material.emissive.setHex(hot?0x703400:0)
 o.material.clippingPlanes=only||hot||+sl.value===0?[]:[plane]
 }
@@ -120,10 +122,10 @@ draw()
 }
 function face(back=false){control.target.set(0,0,0);cam.position.set(0,0,back?-345:345);control.update();draw()}
 function change(a,b){
-m=a;j=b;only=false;sl.value=m>=2?0:[47,48,39,32,25,51,56,47,44,0][j]||0
+one.value="";m=a;j=b;only=false;sl.value=m>=2?0:[47,48,39,32,25,51,56,47,44,0][j]||0
 face((m===3&&[1,2,3].includes(j))||(m===2&&j===5)||(m===0&&[5,6].includes(j)));size();update()
 }
-get('face3').onclick=()=>face();get('rear3').onclick=()=>face(true);get('shell3').onclick=()=>{sl.value=0;only=false;update()};get('valves3').onclick=()=>{only=true;face();cam.position.z=204;control.update();update()}
+get('face3').onclick=()=>face();get('rear3').onclick=()=>face(true);get('shell3').onclick=()=>{one.value='';face();sl.value=0;only=false;update()};get('valves3').onclick=()=>{one.value='';only=true;face();cam.position.z=204;control.update();update()}
 sl.oninput=()=>{only=false;update()}
 let start3
 canvas.addEventListener('pointerdown',e=>start3=e)
@@ -155,11 +157,220 @@ return {panel,change}
 }
 let mode=0,index=0,groups
 function btn(id,t,fn,on=false){let b=document.createElement('button');b.textContent=t;b.classList.toggle('on',on);b.onclick=fn;$(id).append(b)}
+const lex=[["capsule","Cápsula","Envoltura conjuntiva que protege el parénquima y delimita su superficie."],["hilum","Hilio","Zona de paso de vasos, nervios y conductos entre el órgano y su entorno."],["pyramid","Pirámide renal","Contiene asas de Henle y conductos colectores. Su vértice apunta hacia un cáliz menor."],["column","Columna renal","Prolongación cortical entre las pirámides por donde discurren vasos interlobares."],["cortex.*kidney","Corteza renal","Contiene corpúsculos renales, túbulos contorneados y rayos medulares."],["minor.*calyx","Cáliz menor","Recibe orina de una papila y la conduce a un cáliz mayor."],["major.*calyx","Cáliz mayor","Confluencia de cálices menores hacia la pelvis renal."],["papilla","Papila renal","Extremo de una pirámide donde desembocan los conductos papilares."],["renal.*pelvis","Pelvis renal","Recoge la orina de los cálices mayores y se continúa con el uréter."],["ureteral.*orifice","Orificio ureteral","Entrada del uréter en la vejiga, en un ángulo superior del trígono."],["ureter","Uréter","Conducto muscular que impulsa orina por peristaltismo."],["trigone","Trígono vesical","Superficie lisa entre los orificios ureterales y el orificio interno de la uretra."],["bladder.*neck","Cuello vesical","Porción inferior de la vejiga que comunica con la uretra."],["dome","Cúpula vesical","Región superior que asciende al llenarse la vejiga."],["bladder.*base","Base vesical","Superficie posterior relacionada con la entrada de los uréteres."],["porta.*hepatis","Porta hepática","Paso de ramas portales, arteriales y biliares en la cara visceral."],["bare.*area","Área desnuda","Zona hepática sin revestimiento peritoneal en contacto con el diafragma."],["gastric","Cara gástrica","Región en contacto con el estómago."],["suprarenal","Impresión suprarrenal","Relieve debido al contacto con la glándula suprarrenal derecha."],["renal.*(impression","surface)","Superficie renal","Zona de contacto con el riñón vecino."],["duodenal.*impression","Impresión duodenal","Contacto del hígado con el duodeno."],["esophageal","Impresión esofágica","Zona donde el esófago abdominal se relaciona con el hígado."],["colic.*(impression","surface)","Superficie cólica","Área relacionada con la flexura próxima del colon."],["diaphragmatic","Cara diafragmática","Superficie convexa en relación con el diafragma."],["quadrate","Lóbulo cuadrado","En la cara visceral, entre la fosa de la vesícula y la fisura del ligamento redondo."],["caudate.*lobe","Lóbulo caudado","Región posterior vecina a la vena cava inferior, con drenaje venoso directo hacia ella."],["falciform","Ligamento falciforme","Pliegue peritoneal entre el hígado y la pared anterior."],["venosum","Ligamento venoso","Vestigio del conducto venoso fetal."],["round.*ligament","Ligamento redondo","Vestigio de la vena umbilical izquierda."],["coronary.*ligament","Ligamento coronario","Reflexión del peritoneo que delimita el área desnuda."],["triangular","Ligamento triangular","Unión lateral de hojas peritoneales que fijan el hígado al diafragma."],["hepat.*duodenal.*ligament","Ligamento hepatoduodenal","Contiene la vena porta, la arteria hepática propia y la vía biliar."],["anterolateral","Segmento anterolateral","Territorio del parénquima hepático con ramas portales y biliares propias."],["superomedial","Segmento superomedial","Porción superior del territorio medial hepático."],["inferomedial","Segmento inferomedial","Porción inferior del territorio medial hepático."],["anterosuperior","Segmento anterosuperior","Territorio superior y anterior del lóbulo derecho."],["anteroinferior","Segmento anteroinferior","Territorio inferior y anterior del lóbulo derecho."],["posterosuperior","Segmento posterosuperior","Territorio posterior superior próximo al diafragma."],["posteroinferior","Segmento posteroinferior","Territorio posterior inferior próximo al riñón derecho."],["uncinate","Proceso unciforme","Prolongación de la cabeza pancreática que pasa detrás de los vasos mesentéricos superiores."],["tail.*pancreas","Cola pancreática","Se dirige al hilio del bazo."],["head.*pancreas","Cabeza pancreática","Ocupa el marco formado por el duodeno."],["neck.*pancreas","Cuello pancreático","Por delante de la confluencia venosa que forma la porta."],["body.*pancreas","Cuerpo pancreático","Se extiende detrás del estómago hacia la izquierda."],["hepatic.*flexure","Flexura hepática","Unión del colon ascendente y transverso bajo el hígado."],["splenic.*flexure","Flexura esplénica","Unión del colon transverso y descendente próxima al bazo."],["transverse.*colon","Colon transverso","Cruza el abdomen entre las dos flexuras y está suspendido por el mesocolon."],["ascending.*colon","Colon ascendente","Conecta el ciego con la flexura derecha."],["descending.*colon","Colon descendente","Baja desde la flexura izquierda al sigmoide."],["sigmoid","Colon sigmoide","Asa móvil que se continúa con el recto."],["appendix","Apéndice vermiforme","Tubo de fondo ciego rico en tejido linfoide."],["ileocecal","Válvula ileocecal","Regula el paso desde el íleon terminal al ciego."],["caecum","Ciego","Fondo de saco al inicio del intestino grueso."],["rectum","Recto","Tramo pélvico entre el sigmoide y el conducto anal."],["duodenum.*superior","Duodeno superior","Primera porción después del píloro."],["duodenum.*descending","Duodeno descendente","Recibe secreciones pancreáticas y biliares."],["duodenum.*horizontal","Duodeno horizontal","Pasa por delante de la aorta y detrás de los vasos mesentéricos superiores."],["duodenum.*ascending","Duodeno ascendente","Se dirige hacia la flexura duodenoyeyunal."],["sphincter","Esfínter hepatopancreático","Regula la entrada de bilis y jugo pancreático al duodeno."],["duodenal.*ampulla","Bulbo duodenal","Región dilatada inmediatamente distal al píloro."],["jej","Yeyuno","Porción con pliegues circulares prominentes que participa en la absorción."],["ileum.*terminal","Íleon terminal","Tramo distal que absorbe sales biliares y vitamina B12 unida a factor intrínseco."],["ileum","Íleon","Continúa desde el yeyuno hacia la válvula ileocecal."],["retina","Retina","La capa neural transforma estímulos luminosos en señales nerviosas."],["cornea","Córnea","Superficie transparente anterior con gran poder refractivo."],["sclera","Esclerótica","Capa fibrosa externa donde se insertan músculos oculares."],["choroid","Coroides","Capa vascular que nutre la retina externa."],["vitreous","Cuerpo vítreo","Gel que llena la cavidad posterior al cristalino."],["lens","Cristalino","Lente biconvexa que cambia de forma durante la acomodación."],["iris","Iris","Diafragma muscular que controla el diámetro de la pupila."],["ciliary","Cuerpo ciliar","Participa en la acomodación y la producción del humor acuoso."],["optic.*nerve","Nervio óptico","Conduce axones de células ganglionares hacia el quiasma."],["carina","Carina","Cresta en la bifurcación de la tráquea."],["tracheal.*cartilage","Cartílago traqueal","Sostiene la vía aérea y deja libre la pared membranosa posterior."],["arytenoid","Cartílago aritenoides","Modifica la posición de los pliegues vocales."],["epiglo","Epiglotis","Participa en la protección de la entrada laríngea durante la deglución."],["cricoid","Cartílago cricoides","Anillo completo en la base de la laringe."],["thyroid.*cartilage","Cartílago tiroides","Protege los pliegues vocales por delante."],["corniculate","Cartílago corniculado","Se apoya sobre el vértice del aritenoides."],["cartilage.*bronch","Cartílago bronquial","Mantiene abierto el bronquio durante el ciclo respiratorio."],["bronch","Bronquio","Distribuye aire desde la tráquea hacia regiones pulmonares."],["upper.*lobe","Lóbulo superior","Región por encima de la fisura oblicua y, a la derecha, de la horizontal."],["middle.*lobe","Lóbulo medio","Se encuentra entre las fisuras horizontal y oblicua del pulmón derecho."],["lower.*lobe","Lóbulo inferior","Ocupa gran parte de la cara posterior y de la base pulmonar."],["pulmonary.*arter","Arteria pulmonar","Conduce sangre desde el ventrículo derecho al lecho capilar pulmonar."],["pulmonary.*vein","Vena pulmonar","Devuelve sangre oxigenada hacia la aurícula izquierda."],["thymus","Lóbulo tímico","Contiene lobulillos con corteza y médula para la maduración de linfocitos T."],["ampulla.*uterine","Ampolla tubárica","Región amplia donde suele ocurrir la fecundación."],["isthmus","Istmo","Segmento estrecho de pared muscular próximo al útero."],["fibria","Fimbrias","Proyecciones que contribuyen a captar el ovocito."],["infundibulum","Infundíbulo","Extremo en embudo orientado al ovario."],["abdominal.*ostium","Orificio abdominal tubárico","Comunicación de la trompa con la cavidad peritoneal."],["fundus.*uterus","Fondo uterino","Porción superior a la entrada de las trompas."],["body.*uterus","Cuerpo uterino","Región principal que aloja la cavidad endometrial."],["cornua","Cuernos uterinos","Regiones superolaterales próximas al inicio de las trompas."],["lower.*uterine","Segmento uterino inferior","Región de transición entre cuerpo y cuello uterino."],["posterior.*uterus","Pared posterior","Orientada hacia el fondo de saco rectouterino."],["anterior.*uterus","Pared anterior","Relacionada con la vejiga urinaria."],["internal.*cervical","Orificio cervical interno","Comunica la cavidad uterina con el conducto cervical."],["external.*cervical","Orificio cervical externo","Comunica el conducto cervical con la vagina."],["cervix","Cuello uterino","Porción inferior del útero que se proyecta hacia la vagina."],["vas.*deferens","Conducto deferente","Transporta espermatozoides desde el epidídimo."],["seminal.*vesicle","Vesícula seminal","Aporta secreción rica en fructosa al semen."],["ejaculatory","Conducto eyaculador","Atraviesa la próstata y desemboca en la uretra."],["utricle","Utrículo prostático","Pequeño fondo de saco que se abre en el colículo seminal."],["colliculus","Colículo seminal","Prominencia de la pared posterior de la uretra prostática."],["prostate.*duct","Conducto prostático","Vierte secreciones glandulares en la uretra."],["apex.*prostate","Ápice prostático","Extremo inferior cercano al esfínter uretral externo."],["base.*prostate","Base prostática","Superficie superior en contacto con la vejiga."],["peripheral.*zone","Zona periférica","Predomina en la cara posterior y lateral."],["transition.*zone","Zona de transición","Rodea la porción proximal de la uretra prostática."],["central.*zone","Zona central","Rodea los conductos eyaculadores."],["fibromuscular","Estroma fibromuscular","Tejido anterior rico en músculo liso y fibras conjuntivas."]].map(([a,b,c])=>[new RegExp(a,'i'),b,c])
+function organFiles(r){
+const sex=$('sex').value==='male'?'M':'F',side=r.key.endsWith('_r')?'R':'L'
+let file={29:'Spinal_Cord',31:'@',32:'!allen-brain',33:'!allen-brain',34:'!mammary-gland-'+side,35:'!main-bronchus',36:'!allen-brain',38:'Eye_'+side,39:'Fallopian_Tube_'+side,42:'Kidney_'+side,43:'@',44:'!larynx',45:'Liver',46:'Lung',47:'Prostate',49:'Pancreas',52:'Prostate',54:'Small_Intestine',55:'Spleen',57:'Thymus',59:'!trachea',60:'Ureter_'+side,61:'Urinary_Bladder',62:'Uterus',82:sex==='F'?'!skin':'Skin'}[r.i]
+if(!file)return []
+let name=file==='@'?'SBU_'+sex+'_Intestine_Large':'VH_'+sex+'_'+file
+let out=[file.startsWith('!')?([32,33,36].includes(r.i)?'v2.0': [34,82].includes(r.i)?'v1.3':'v1.4')+'/models/3d-vh-'+sex.toLowerCase()+'-'+file.slice(1).toLowerCase()+'.glb':'v1.3/models/'+name+'.glb']
+if(r.i===42)out.push('v1.3/models/VH_'+sex+'_Ureter_'+side+'.glb')
+return out
+}
+function organScene(){
+const box=document.createElement('div')
+box.innerHTML='<div class="viewport"><canvas></canvas><b></b></div><select aria-label="Pieza anatómica"></select><div class="buttons"><button>Órgano completo</button><button>En contexto</button><button>Ocultar pieza</button></div><label>Corte <input type="range" min="0" max="100" value="0"></label><p class="source"></p>'
+const cv2=box.querySelector('canvas'),badge=box.querySelector('b'),sel=box.querySelector('select'),[all,context,hide]=box.querySelectorAll('button'),depth=box.querySelector('input'),src=box.querySelector('.source')
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.001,500),rend=new T.WebGLRenderer({canvas:cv2,alpha:true,antialias:true}),ctrl=new OrbitControls(cam,cv2),cut=new T.Plane(),group=new T.Group()
+rend.setPixelRatio(Math.min(devicePixelRatio,2));rend.localClippingEnabled=true
+sc.add(cam,group,new T.HemisphereLight(0xfff4ed,0x897689,1.25))
+for(let [x,y,z,p] of [[3,5,4,2.2],[-4,1,2,.82],[1,3,-4,2.3]]){let l=new T.DirectionalLight(0xfff6ed,p);l.position.set(x,y,z);cam.add(l,l.target)}
+let pieces=[],r,active=-1,ticket=0,radius=1,mid=new T.Vector3(),state='all',hidden=new Set(),start,synthetic=false,modelType=''
+function draw(){
+if(!cv2.clientWidth)return
+cut.normal.copy(cam.getWorldDirection(new T.Vector3()));cut.constant=-mid.dot(cut.normal)+radius*(1-Number(depth.value)/50)
+rend.render(sc,cam)
+}
+function fit(){
+let bounds=new T.Box3()
+for(let p of pieces)if(p.mesh.visible)bounds.expandByObject(p.mesh,true)
+if(bounds.isEmpty())return
+bounds.getCenter(mid);radius=Math.max(.0001,bounds.getSize(new T.Vector3()).length()/2)
+ctrl.target.copy(mid);cam.position.copy(mid).add(new T.Vector3(0,0,radius*2.95/Math.min(cam.aspect,1)))
+cam.near=radius*.002;cam.far=radius*100;cam.updateProjectionMatrix();ctrl.update();draw()
+}
+function resize(){if(!cv2.clientWidth||!cv2.clientHeight)return;cam.aspect=cv2.clientWidth/cv2.clientHeight;cam.updateProjectionMatrix();rend.setSize(cv2.clientWidth,cv2.clientHeight,false);fit()}
+new ResizeObserver(resize).observe(cv2);ctrl.addEventListener('change',draw)
+function update(){
+pieces.forEach(({mesh},i)=>{
+mesh.visible=!hidden.has(i)&&(state!=='solo'||active===i)
+let fade=state==='context'&&active!==i
+mesh.material.opacity=fade?.105:1;mesh.material.transparent=fade;mesh.material.depthWrite=!fade
+mesh.material.clippingPlanes=+depth.value?[cut]:[]
+mesh.material.emissive.setHex(state==='context'&&i===active?0x613109:0)
+})
+draw()
+}
+function info(i){
+const p=pieces[i]
+$('partName').textContent=p?p.name:r.n
+$('explain').textContent=p?p.desc:r.d
+$('step').textContent=p?'PIEZA '+(i+1)+' / '+pieces.length:modelType
+badge.textContent=p?p.name:pieces.length+' piezas · '+modelType
+sel.value=String(i);context.disabled=hide.disabled=!p;hide.disabled=hide.disabled||pieces.length<=hidden.size+1
+$('parts').replaceChildren()
+pieces.forEach((p,k)=>btn('parts',p.name,()=>pick(k),i===k))
+$('prior').onclick=()=>pick(i<0?pieces.length-1:(i+pieces.length-1)%pieces.length)
+$('after').onclick=()=>pick((i+1)%pieces.length)
+}
+function pick(i){
+if(!pieces.length)return
+active=i;hidden.delete(i);state=i<0?'all':'solo';depth.value=0;info(i);update();fit();$('lab').scrollTop=0
+}
+all.onclick=()=>{hidden.clear();pick(-1)}
+context.onclick=()=>{state='context';hidden.clear();update();fit()}
+hide.onclick=()=>{hidden.add(active);pick(-1)}
+sel.onchange=()=>{if(+sel.value<0)hidden.clear();pick(+sel.value)}
+depth.oninput=update
+cv2.addEventListener('pointerdown',e=>start=e)
+cv2.addEventListener('pointerup',e=>{
+if(!start||Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>5)return
+let q=cv2.getBoundingClientRect(),ray2=new T.Raycaster()
+ray2.setFromCamera({x:(e.clientX-q.left)*2/q.width-1,y:1-2*(e.clientY-q.top)/q.height},cam)
+let h=ray2.intersectObjects(pieces.filter(p=>p.mesh.visible).map(p=>p.mesh),false).find(x=>!+depth.value||cut.distanceToPoint(x.point)>=0)
+if(h)pick(pieces.findIndex(p=>p.mesh===h.object))
+})
+function add(geo,name,desc,color){
+let m=new T.Mesh(geo,new T.MeshStandardMaterial({color,roughness:.54,side:T.DoubleSide}))
+if(!geo.attributes.normal)geo.computeVertexNormals()
+group.add(m);pieces.push({mesh:m,name,desc})
+}
+function clear(){
+for(let p of pieces){p.mesh.material.dispose();p.mesh.geometry.dispose()}
+group.clear();pieces=[];hidden.clear();sel.replaceChildren(new Option('Todas las piezas','-1'));active=-1;depth.value=0;state='all'
+}
+function finish(){
+let counts={}
+for(let p of pieces)counts[p.name]=(counts[p.name]||0)+1
+let seen={}
+pieces.forEach((p,i)=>{if(counts[p.name]>1)p.name+=' · '+(seen[p.name]=(seen[p.name]||0)+1);sel.add(new Option(p.name,i))})
+resize();pick(-1)
+}
+function realMesh(o){
+let raw=o.name||o.parent.name||'Pieza',term=raw.replace(/^(VH|SBU|Allen|NIH)_[FM]_/i,'').replace(/_/g,' ').trim()
+let side=/\b(left|L)\b/i.test(term)?' · Izq.':/\b(right|R)\b/i.test(term)?' · Der.':''
+const found=lex.find(e=>e[0].test(term)),label=found?found[1]+side:term
+let color=/vein|venous/i.test(term)?0x546daa:/arter/i.test(term)?0xbd3835:/calyx|ureter|pelvis|cartilage|capsule|sclera/i.test(term)?0xe5ca9d:/brain|cereb|gyrus|gray|white|thalam/i.test(term)?0xe6bcb2:[0xb85d52,0xdd9281,0x9e443d,0xcc7567,0xd5a589][pieces.length%5]
+let geo=o.geometry.clone().applyMatrix4(o.matrixWorld)
+add(geo,label,found?found[2]:r.d+' La denominación de la pieza procede del catálogo original. La descripción corresponde al órgano completo.',color)
+}
+async function startModel(item,tissue=false){
+let id=++ticket;r=item;clear();$('parts').replaceChildren();$('lab').scrollTop=0
+$('diagram').replaceChildren(box);$('modes').replaceChildren();$('step').textContent='ANATOMÍA 3D';$('partName').textContent=r.n;$('explain').textContent=r.d
+let files=organFiles(r)
+btn('modes','Anatomía 3D',()=>startModel(item),!tissue)
+btn('modes','Componentes internos',()=>startModel(item,true),tissue)
+badge.textContent='Cargando anatomía…';context.disabled=hide.disabled=true
+$('prior').onclick=$('after').onclick=null
+src.textContent='Arrastra para girar. Selecciona una pieza en el modelo o en la lista para aislarla.'
+if(!tissue&&files.length){
+let imported=await Promise.all(files.map(async path=>{
+for(let base of ['https://raw.githubusercontent.com/hubmapconsortium/ccf-releases/main/','https://cdn.humanatlas.io/hra-releases/']){
+try{return (await loader.loadAsync(base+path)).scene}catch{}}
+return null}))
+if(id!==ticket)return
+for(let obj of imported)if(obj){obj.updateMatrixWorld(true);obj.traverse(o=>{if(o.isMesh)realMesh(o)})}
+if(pieces.length){
+modelType='Human Reference Atlas'
+src.innerHTML+=' <br>HuBMAP · Browne et al., <a target="_blank" href="https://humanatlas.io/3d-reference-library">Human Reference Atlas</a>, <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Colores y cortes adaptados. '+files.map((f,i)=>'<a target="_blank" href="https://github.com/hubmapconsortium/ccf-releases/blob/main/'+f+'">Modelo '+(i+1)+'</a>').join(' ')
+if(imported.some(x=>!x))src.innerHTML+=' Hay un modelo complementario sin cargar.'
+if([31,43,47,33,36,32,60].includes(r.i))src.innerHTML+=' Se incluyen estructuras vecinas del conjunto de referencia.'
+finish();return
+}}
+if(!tissue){
+modelType='Superficie del atlas'
+for(let mesh of item.mesh)add(mesh.geometry.clone().applyMatrix4(mesh.matrixWorld),r.n,r.d,r.color)
+src.textContent=(files.length?'No se descargó el modelo de referencia. ':'')+'Superficie original. Cambia a Componentes internos para ver las estructuras didácticas.'
+}else{
+modelType='Reconstrucción didáctica'
+src.textContent='Modelo didáctico 3D simplificado, sin escala clínica. Los colores y las separaciones facilitan la identificación. No es una segmentación del cuerpo mostrado.'
+makeTissue(item,add)
+}
+finish()
+}
+return {startModel,cancel(){ticket++}}
+}
+let explorer
+
+function makeTissue(r,add){
+const id=r.i,items=organs[id],sets=items.map(()=>[]),colors=[0xe19386,0xc86358,0xd7ae82,0x92605a,0xb53947],pi=Math.PI
+function egg(i,x,y,z,a,b=a,c=a,angle=0){sets[i].push(new T.SphereGeometry(1,26,18).scale(a,b,c).rotateZ(angle).translate(x,y,z))}
+function tube(i,w,...points){sets[i].push(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),Math.max(20,points.length*3),w,10,false))}
+function wall(i,a,b,h,y,fold=0,n=10,gap=1.45){
+let shape=new T.Shape()
+for(let side=0;side<2;side++)for(let j=0;j<=180;j++){
+let t=gap/2+(2*pi-gap)*(side?180-j:j)/180,d=side?a+fold*Math.cos(n*t):b
+shape[!side&&!j?'moveTo':'lineTo'](d*Math.sin(t),d*Math.cos(t))}
+shape.closePath();sets[i].push(new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}).translate(0,0,-h/2).rotateX(pi/2).translate(0,y,0))
+}
+function shell(i,x,y,z,a,b,c,arc=pi){sets[i].push(new T.SphereGeometry(1,72,42,0,arc).scale(a,b,c).rotateY(pi).translate(x,y,z))}
+function cluster(i,x,y,z,r,n){for(let j=0;j<n;j++){let a=j*2.4,d=Math.sqrt(j/n)*r;egg(i,x+d*Math.cos(a),y+d*Math.sin(a),z+.13*Math.cos(3*j),r*.28,r*.32,r*.28)}}
+function branch(i,x,y,z,len,angle,k){let X=x+len*Math.sin(angle),Y=y-len*Math.cos(angle);tube(i,.045*k,[x,y,z],[X,Y,z]);if(k>1){for(let s of [-1,1])branch(i,X,Y,z+.07*s,len*.72,angle+s*.55,k-1)}else cluster(1,X,Y,z,.24,9)}
+if([31,35,37,43,54,56,59,60,63].includes(id)){
+let f=id===37||id===63?.11:.045
+if(id===31){colors[0]=0x779eaf;egg(0,0,0,0,.39,1.38,.39);wall(1,.44,.81,2.5,0,.04);wall(2,.82,1,2.1,-.2)}
+else{
+wall(0,.58,.77,2.65,0,f,12)
+wall(1,.78,.92,2.29,-.18)
+if(id===59){colors[2]=0xe2d4bd;for(let j=0;j<7;j++)wall(2,.93,1.06,.21,-1.15+j*.315,0,10,1.1)}
+else wall(2,.93,1.16,1.92,-.365)
+if(id===54){for(let i=0;i<25;i++){let a=i*.18+.85;for(let j=0;j<6;j++)egg(0,.48*Math.sin(a),.1+.2*j,.48*Math.cos(a),.06,.08,.15)}for(let j=0;j<16;j++)egg(1,.71*Math.sin(j*.27+1),1.05,.71*Math.cos(j*.27+1),.045,.12,.05)}
+if(id===56){colors[3]=0xba2839;for(let j=0;j<4;j++)tube(3,.035,[-.78,-1+j*.45,.88],[-.64,-.76+j*.45,1],[-.12,-.73+j*.45,.92])}
+}
+}else if([30,48,57,52].includes(id)){
+for(let j=0;j<items.length;j++){let d=1-j*.17
+if(id===48&&j===2){colors[2]=0xae3440;tube(2,.082,[.1,0,0],[.96,.05,0],[1.8,.43,.1]);continue}
+if(j===items.length-1||id===48&&j===1)egg(j,0,0,0,d*1.23,d*.85,d*.66)
+else shell(j,0,0,0,d*1.32,d,d*.76,pi+.28*j)}
+if(id===48)for(let j=0;j<13;j++)egg(0,1.12*Math.cos(j*.48),.86*Math.sin(j*.48),.08,.065+j*.006)
+}else if(id===82||id===58){
+if(id===82){for(let j=0;j<2;j++){let g=new T.BoxGeometry(3,j?.65:.17,1.85,50,4,25),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+.043*Math.sin(p.getX(i)*14)*Math.cos(p.getZ(i)*9));g.computeVertexNormals();sets[j].push(g.translate(0,j?0:.42,0))}
+for(let x=-5;x<=5;x++)for(let z=-3;z<=3;z++)egg(2,x*.27,-.55+.05*Math.sin(x*z),z*.27,.19,.26,.19)}
+else{for(let j=-5;j<=5;j++){tube(1,.098,[j*.18,0,-1],[j*.2,.1,0],[j*.147,0,1]);for(let k=-6;k<=6;k++)egg(0,j*.15,.24-k*k*.002,k*.15,.064,.089,.061)}
+sets[2].push(new T.BoxGeometry(.045,.49,2.2))}
+}else if([34,49,53].includes(id)){
+for(let j=0;j<7;j++){let a=j*.84-.95,x=1.08*Math.sin(a),y=.92*Math.cos(a);cluster(0,x,y,0,.46,17);tube(1,.056,[x,y,0],[x*.51,y*.55,.15],[0,0,.23]);if(id===49)egg(2,x*.83,y*.87,.34,.128)}
+if(id===34)shell(2,0,0,-.08,1.72,1.64,.53)
+else tube(id===53?2:1,.11,[0,0,.23],[0,-.7,.48],[.42,-1.56,.52])
+}else if(id===46){branch(0,0,1.4,0,.75,0,4);colors[2]=0xffc0a2;shell(2,.4,-1.2,.46,.39,.38,.4);for(let j=0;j<6;j++){let p=[];for(let k=0;k<18;k++){let t=k*.27;p.push([.4+.4*Math.sin(t)*Math.sin(j*.5),-1.2+.38*Math.cos(t),.46+.4*Math.sin(t)*Math.cos(j*.5)])}tube(3,.018,...p)}colors[3]=0x984060}
+else if(id===45){
+colors.splice(0,4,0xcd7559,0x8c4055,0x425c9b,0xa6b855)
+tube(2,.16,[0,-.8,0],[0,.8,0])
+for(let j=0;j<6;j++){let a=j*pi/3,x=1.4*Math.cos(a),z=1.4*Math.sin(a);for(let k=-1;k<=1;k++)tube(0,k?.045:.08,[x+.13*k,-.58,z],[x+.13*k,.58,z])
+for(let k=0;k<4;k++){let y=-.52+k*.32;tube(1,.051,[x,y,z],[x*.58,y+.09,z*.53],[0,y,0]);tube(3,.022,[x,y+.13,z],[x*.5,y+.2,z*.61],[x*.19,y+.13,z*.21])}}
+}else if(id===55){shell(2,0,0,0,1.55,1.3,.92);for(let j=0;j<7;j++){let x=Math.cos(j*2.4)*.4*Math.sqrt(j),y=Math.sin(j*2.4)*.36*Math.sqrt(j);shell(1,x,y,.05,.32,.3,.29);egg(0,x,y,.09,.21)}} 
+else if(id===42){shell(0,0,0,0,1,1.5,.75);for(let j=-3;j<=3;j++){let t=j*.58;sets[1].push(new T.ConeGeometry(.28,.63,24).rotateZ(-pi/2+t).translate(-.64*Math.cos(t),.99*Math.sin(t),0));tube(2,.09,[-.38*Math.cos(t),.69*Math.sin(t),0],[.1,.38*Math.sin(t),0],[.27,.03,0])}
+tube(3,.13,[.18,.1,0],[.55,-.21,0],[.65,-1.55,0]);tube(4,.08,[1.45,.3,.18],[.48,.23,.18],[-.2,.58,.18])}
+else if(id===38){colors.splice(0,4,0x97cdd4,0xf5ddaa,0x8cbcd0,0xb44e38);shell(3,0,0,0,1.1,1.1,1.1);egg(2,-.11,0,0,.83,.91,.91);egg(1,.78,0,0,.16,.49,.49);egg(0,1.03,0,0,.16,.62,.62)}
+else if(id===47){for(let j=0;j<8;j++){let p=[];for(let k=0;k<90;k++)p.push([-.42+.15*Math.sin(k*.5),-.95+k*.021,.13*Math.cos(k*.5)+j*.07]);tube(0,.025,...p)}
+for(let j=-3;j<=3;j++)tube(1,.036,[-.3,j*.22,.15],[.1,j*.18,.14],[.27,.72,.16])
+tube(2,.119,[.15,.88,0],[.58,.93,0],[.78,0,0],[.55,-1,0]);tube(3,.065,[.55,-1,0],[1.06,-.6,0],[1.18,1.65,0])}
+else if(id===39){for(let i=0;i<4;i++)tube(i,[.22,.17,.095,.068][i],[i-.0-2,.15*Math.sin(i*3),0],[i-1.5,.2*Math.sin(i*3+.5),0],[i-1,.15*Math.sin((i+1)*3),0])
+for(let i=-3;i<=3;i++)tube(0,.035,[-2,0,0],[-2.3,i*.11,.06],[-2.5,i*.18,.12])}
+else if(id===40){shell(2,0,0,0,.8,1.4,.76);egg(0,0,-.23,0,.67,1.08,.61);tube(1,.16,[0,.69,0],[.21,1.19,0],[.65,1.4,0])}
+else if(id===61){shell(0,0,0,0,1.09,1.04,1);shell(2,0,0,0,1.28,1.21,1.18,2.53);sets[1].push(new T.CircleGeometry(.52,3).rotateZ(pi/2).translate(0,-.44,-.54))}
+else if(id===62){shell(2,0,.2,0,1.15,1.27,.74);shell(1,0,.2,0,1.08,1.18,.67,3.48);shell(0,0,.18,0,.64,.9,.29);wall(3,.12,.39,.78,-1.15)}
+else if(id===51){egg(0,-.24,0,0,.79,.58,.69);egg(1,.46,.03,0,.46,.48,.54);tube(1,.13,[.44,0,0],[.39,.68,0],[.26,1.34,0])}
+else if(id===29){wall(1,.13,1.13,1.44,-.12,0,8,.05);for(let a of [-1,1])for(let b of [-1,1])egg(0,a*.32,.68,b*.34,.22,.13,.47);tube(2,.07,[0,-.9,0],[0,.97,0])}
+else if(id===28){cluster(0,-1.2,0,0,.52,24);for(let j=0;j<9;j++)tube(1,.038,[-1.15,.14*Math.sin(j),.14*Math.cos(j)],[0,.15*Math.sin(j),.15*Math.cos(j)],[.86,.16*Math.sin(j),.16*Math.cos(j)])
+tube(2,.212,[.81,0,0],[1.2,.08,0],[1.7,.47,0])}
+else if([32,36].includes(id)){for(let a of [-1,1]){for(let j=0;j<14;j++){let t=j*.21+.2;egg(0,a*(.72+.56*Math.cos(t)),.85*Math.sin(t),-.25,.13,.17,.58,t)}
+shell(1,a*.75,0,0,.64,.74,.58);egg(2,a*.55,0,.13,.21,.18,.37);if(id===32)tube(3,.09,[a*.25,-.22,.1],[a*.24,.35,.1],[a*.72,.42,.1],[a*.88,-.2,.1])}}
+else if(id===33){egg(0,0,.82,0,.5,.48,.53);egg(1,0,.08,.14,.81,.54,.68);tube(2,.34,[0,-.25,0],[0,-.81,0],[0,-1.52,-.2])}
+else if(id===44){wall(0,.54,.71,.91,.68);for(let a of [-1,1])egg(1,a*.29,.08,0,.21,.095,.65);wall(2,.49,.65,1.06,-.58)}
+else if(id===50){for(let j=0;j<3;j++)wall(j,.68-j*.11,.81-j*.11,1,1-j)}
+for(let [i,gs] of sets.entries()){
+if(!gs.length)continue
+let positions=[]
+for(let g of gs){let a=(g.index?g.toNonIndexed():g).attributes.position.array;for(let v of a)positions.push(v);g.dispose()}
+let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.computeVertexNormals();add(geo,items[i][0],items[i][1],colors[i])
+}
+}
 function internal(r){
 $('labtitle').textContent=r.n+(r.i===41?' · Corte 3D':' · Interior')
 groups=r.i===41?cardiac:[['Organización interna',organs[r.i]]]
 $('sources').innerHTML=r.i===41?'<a target="_blank" href="https://www.nhlbi.nih.gov/es/salud/corazon/flujo-sanguineo">Flujo · NHLBI</a> · <a target="_blank" href="https://www.nhlbi.nih.gov/health/heart/heart-beats">Conducción</a> · <a target="_blank" href="https://www.ncbi.nlm.nih.gov/books/NBK535355/">Circulación coronaria · NCBI</a>':'<a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction">Lectura complementaria · OpenStax</a>'
-$('lab').showModal();showPart(0,0)
+$('lab').showModal();if(r.i===41)showPart(0,0);else{explorer??=organScene();explorer.startModel(r)}
 }
 function showPart(m,j){
 mode=m;index=j
@@ -176,6 +387,7 @@ heartView??=buildHeart();pane.append(heartView.panel);heartView.change(m,j)
 items.forEach(([n],i)=>btn(heart?'parts':'diagram',(i+1)+' · '+n,()=>showPart(m,i),i===j))
 $('lab').scrollTop=0
 }
+$('lab').addEventListener('close',()=>explorer?.cancel())
 $('closeLab').onclick=()=>$('lab').close()
 $('openLab').onclick=()=>internal(selected)
 $('shortcut').onclick=()=>{if(!root)return;unit.selectedIndex=0;sys.value='Cardiovascular';q.value='';refresh();choose(rows.find(x=>x.i===41));internal(selected)}
