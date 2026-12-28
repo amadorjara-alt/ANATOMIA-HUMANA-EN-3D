@@ -5,8 +5,8 @@ section{padding:22px 0 49px}#msg{top:5px;font-size:13px}footer{bottom:5px}header
 @media(max-width:420px){header{padding:6px}header strong{font-size:13px}header select,header button{font-size:13px;padding:6px}nav{padding:6px}section{height:59dvh}footer button{padding:7px}}
 #tools{position:absolute;top:0;left:0;right:0;padding:5px;display:flex;gap:4px;align-items:center}#tools[hidden]{display:none}#tools button{font-size:13px;padding:7px}#piece{flex:1;min-width:0;color:#91f2dc;font-weight:650;text-align:center;font-size:14px}section.inspect{padding-top:68px}section.inspect #msg{display:none}#tools{flex-wrap:wrap;justify-content:center}#piece{flex-basis:100%;line-height:18px}section.inspect #tip{display:none}#catalog{width:100%;margin-top:8px}#desc{margin:8px 0}#title{font-size:21px}#actions{display:flex;gap:6px;flex-wrap:wrap}#actions button{font-size:13px}#meta{color:#7fdbcf;font-size:13px}nav button.on{background:#164445}@media(max-width:900px){section.inspect{height:49dvh;min-height:285px}article{padding-top:10px}#title{margin:5px 0}#desc{line-height:1.45}}#stage{position:relative;height:clamp(250px,45dvh,475px);overflow:hidden}#stage #organ3{width:100%;height:100%;touch-action:none}#status3{position:absolute;top:4px;left:6px;color:#bfeee9;font-size:12px;pointer-events:none}#diagram #angles{display:flex;flex-wrap:wrap;gap:5px}#diagram #angles button{width:auto;margin:0;font-size:12px}#diagram label{display:flex;align-items:center;gap:6px;font-size:13px}#slice3{min-width:50px;flex:1;accent-color:#6fe9ce}#diagram details{margin-top:4px}#lab{overflow:auto}@media(max-width:760px){#stage{height:33dvh;min-height:190px}}#diagram .viewport{position:relative;height:clamp(250px,45dvh,510px);overflow:hidden}#diagram .viewport b{position:absolute;top:0;left:4px;font:600 12px system-ui;pointer-events:none;text-shadow:0 1px 4px #000;color:#9ff3da}#diagram select{width:100%;margin:7px 0;font-size:14px}#diagram .buttons{display:flex;gap:4px;flex-wrap:wrap}#diagram .buttons button{margin:0;width:auto;font-size:12px}#diagram input{flex:1;min-width:0;accent-color:#75dccc}#diagram button:disabled{opacity:.46}#diagram .source{line-height:1.38}#parts{max-height:27dvh;overflow:auto}#parts button.on{border:1px solid #8ce6d5}@media(max-width:760px){#diagram .viewport{height:33dvh;min-height:210px}#diagram .source{font-size:11px}#diagram select{padding:6px}#diagram .buttons button{padding:6px}}</style>
 <header><small>ATLAS / 3D</small><strong>Anatomía humana</strong><select id="sex" aria-label="Cuerpo"><option value="female">Femenino</option><option value="male">Masculino</option></select><button id="quiz">Practicar</button></header>
-<main><nav><small>EXPLORACIÓN</small><select id="sys" aria-label="Sistema"></select><select id="unit" aria-label="Unidad"><option value="0">Todas las unidades</option><option value="1">I · Miembro superior, cuello y dorso</option><option value="2">II · Cabeza y neuroanatomía</option><option value="3">III · Tórax y abdomen</option><option value="4">IV · Pelvis y miembro inferior</option></select><input id="find" placeholder="Buscar en todo el atlas" aria-label="Buscar"><button id="home">↺ Vista completa</button><button id="shortcut" disabled>♡ Interior del corazón</button><small id="count"></small><div id="list"></div></nav>
-<section><div id="tools" hidden><div id="piece" aria-live="polite"></div><button id="return">← Volver</button><button id="prev" aria-label="Anterior">‹</button><button id="toggle">En contexto</button><button id="next" aria-label="Siguiente">›</button></div><canvas></canvas><div id="msg">Cargando anatomía 3D…</div><span id="tip" hidden></span><footer><button id="front">Frente</button> <button id="side">Perfil</button> <button id="back">Dorso</button> <button id="out">−</button> <button id="in">+</button></footer></section>
+<main><nav><small>EXPLORACIÓN</small><select id="sys" aria-label="Sistema"></select><select id="unit" aria-label="Unidad"><option value="0">Todas las unidades</option><option value="1">I · Miembro superior, cuello y dorso</option><option value="2">II · Cabeza y neuroanatomía</option><option value="3">III · Tórax y abdomen</option><option value="4">IV · Pelvis y miembro inferior</option></select><input id="find" type="search" placeholder="Buscar en el atlas" aria-label="Buscar"><button id="browse" aria-expanded="false" aria-controls="list">Lista ▾</button><button id="home" aria-label="Restablecer vista completa">↺ Restablecer</button><button id="shortcut" disabled>♡ Interior del corazón</button><small id="count"></small><div id="empty" hidden>Sin resultados. Prueba otro nombre o cambia de unidad.</div><div id="list"></div></nav>
+<section><button id="expand" aria-pressed="false">⛶ Ampliar</button><div id="tools" hidden><div id="piece" aria-live="polite"></div><button id="return">← Volver</button><button id="prev" aria-label="Anterior">‹</button><button id="toggle">En contexto</button><button id="next" aria-label="Siguiente">›</button></div><canvas></canvas><div id="msg">Cargando anatomía 3D…</div><span id="tip" hidden></span><footer><button id="front">Frente</button> <button id="side">Perfil</button> <button id="back">Dorso</button> <button id="out">−</button> <button id="in">+</button></footer></section>
 <article><div aria-live="polite"><small id="tag">GUÍA DE ESTUDIO</small><h2 id="title">Explora el cuerpo</h2><button id="openLab" hidden>Ver estructura interna</button><div id="meta"></div><p id="desc">Selecciona una estructura para ver sus relaciones y su función.</p></div><div id="actions"></div><label for="catalog">Explorar todas las piezas</label><select id="catalog"></select><p id="ref"></p><hr><small>ORIENTACIÓN</small><p>Arrastra para girar y usa dos dedos o la rueda para acercarte. Desplaza con el botón derecho. Izquierda y derecha corresponden al cuerpo observado.</p>
 <details><summary>Programa y bibliografía</summary><p>Guía independiente basada en las cuatro unidades del sílabo de Anatomía Humana, UNMSM 2024, pp. 5–31. Práctica inspirada en el anexo C, pp. 46–51.</p><p><a href="https://archive.org/details/anatomiaquiroz43atomo1/page/n168/mode/1up" target="_blank">Quiroz · Anatomía humana, tomo I, 43.ª ed.</a> Las páginas indicadas son las impresas del índice. Fichas de elaboración propia. Consulta complementaria en <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction" target="_blank">OpenStax</a>.</p></details>
 <details><summary>Modelos y límites del atlas</summary><p>Selección anatómica educativa. Los grupos no siempre se separan en piezas individuales. Las articulaciones son marcadores y las capas endocrina y linfática son parciales. Las proporciones individuales varían. Sin uso diagnóstico.</p><p>BodyParts3D © The Database Center for Life Science y Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0). MakeHuman (CC0). Adaptación de <a href="https://github.com/MervinR07/open-anatomy-3d/blob/main/ATTRIBUTION.md">Open Anatomy 3D</a> bajo <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Se ajustaron colores, luz y etiquetas.</p></details></article></main>
@@ -14,6 +14,72 @@ section{padding:22px 0 49px}#msg{top:5px;font-size:13px}footer{bottom:5px}header
 <style>
 #lab{width:min(1010px,97vw);max-width:98vw;max-height:94dvh;background:#0e1a28;color:#edf6ff;border:1px solid #466178;border-radius:17px;padding:0;overscroll-behavior:contain}#lab::backdrop{background:#030913dd}#lab header{position:sticky;top:0;z-index:3;padding:12px}#study{display:grid;grid-template-columns:54% 46%}#diagram{background:radial-gradient(#283d55,#0c1622);padding:14px;align-self:start}#diagram svg{width:100%;max-height:55vh}#diagram p,#sources{font-size:13px}#read{padding:16px;min-width:0}#modes{padding:8px;display:flex;flex-wrap:wrap;gap:5px}#lab button{padding:8px;font-size:14px}#parts button{margin:2px;text-align:left}#parts .on,#modes .on,#diagram .on,#openLab{background:#166052;border-color:#62dace}#openLab{display:block;width:100%;margin:9px 0;font-weight:650}#openLab[hidden]{display:none}#diagram [data-i]{cursor:pointer}#diagram text{font:600 13px system-ui;fill:white;pointer-events:none}#diagram .active circle,#diagram .active path{stroke:#fff383;filter:drop-shadow(0 0 4px #f6c43a)}#diagram .active circle{fill:#836116}#diagram button{display:block;width:95%;margin:auto}#diagram center{color:#76dbd0}#diagram .active text{fill:#fffaaa}#shortcut{color:#82e2d5}
 @media(max-width:760px){#study{display:block}#lab header{padding:8px}#lab strong{font-size:16px}#diagram{padding:5px}#diagram svg{max-height:39dvh}#diagram p{margin:3px 8px}#lab button{font-size:13px;padding:6px}#read{padding:11px}#modes{padding:5px}#explain{margin:6px 0}}
+</style><style>
+:root{color-scheme:dark;--line:#263848;--accent:#73e1cc;--panel:#0e1b29}
+body{font:15px/1.45 "Segoe UI",system-ui,sans-serif;background:#091420}
+body>header{height:64px;padding:0 22px;background:#0b1623;gap:14px}
+body>header small{background:#143935;border:1px solid #22534b;border-radius:7px;padding:6px 9px}
+strong,h2{letter-spacing:-.45px}small{letter-spacing:1.25px}
+button,input,select{font:inherit;font-size:14px;min-width:0;background:#152637;border-color:#2b4154;transition:background .15s,border-color .15s}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+select,input{padding:9px}button{padding:8px 12px}button:hover{background:#203f4d}
+#quiz,#openLab,#actions button:only-child{background:#7be5cd;color:#092526;border-color:#7be5cd;font-weight:650}
+#quiz:hover,#openLab:hover{background:#adf5df}
+main{height:calc(100dvh - 64px);grid-template-columns:clamp(242px,21vw,314px) minmax(0,1fr) clamp(275px,24vw,360px)}
+nav,article,#lab{background:var(--panel)}
+nav{padding:16px 13px 10px;display:flex;flex-direction:column;gap:7px;border-right:1px solid var(--line);min-height:0}
+nav>*{margin:0;flex:none}nav small{margin:2px 4px 5px}
+#find{order:-1;padding-left:35px;background:#081522 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='%2398b9cd' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='6.8'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") no-repeat 10px center}
+#find::placeholder{color:#97afc3}
+nav>small:first-child{order:-2}
+#count{border-top:1px solid var(--line);padding:14px 2px 0;margin:4px 0;color:#98b5c8}
+#list{display:block;overflow:auto;overscroll-behavior:contain;flex:1;min-height:100px;scrollbar-width:thin;scrollbar-color:#375063 transparent}
+#list button{display:flex;align-items:center;gap:9px;padding:8px 7px;line-height:1.3;white-space:normal;color:#c8d9e8}
+#list button:before{font-size:10px;margin:0}#list button.on{color:white;background:#154641;border-color:#2b746c}
+#home,#shortcut{font-size:13px;border:1px solid var(--line);text-align:center;background:#122334}
+#home:hover,#shortcut:hover{border-color:#57c7b5}
+section{background:radial-gradient(ellipse at 50% 47%,#33475b 0%,#1a2d40 44%,#0c1926 85%);padding:45px 0 62px;isolation:isolate}
+#msg{top:14px;left:16px;width:calc(100% - 115px);text-align:left;color:#ccdeef;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#expand{position:absolute;right:10px;top:7px;z-index:2;background:#101e2dd9;font-size:12px}
+section.inspect{padding-top:86px}#tools{padding:9px 5px;gap:6px}#piece{padding:0 85px;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{bottom:10px;width:max-content;max-width:99%;left:50%;transform:translateX(-50%);background:#081520de;padding:4px;border-radius:14px;display:flex;gap:3px;border:1px solid #30485e}
+footer button{padding:7px 10px;border-color:transparent;background:transparent;font-size:13px}footer button.on{background:#224253;color:#9ae9d9}
+#in,#out{font-size:18px;padding:3px 10px}#out{border-left:1px solid #304659;border-radius:0}
+article{border-left:1px solid var(--line);padding:23px 20px;overflow-wrap:anywhere}
+article>div:first-child{padding-bottom:10px}
+#title{font-size:clamp(21px,1.7vw,27px);line-height:1.17;margin:10px 0 12px}
+#meta{color:#81cfc6;margin-top:9px}#desc{line-height:1.65;color:#d2e1ee}
+#actions:not(:empty){margin-bottom:15px}#actions button{flex:1}
+article label{font-size:13px;color:#a8bfd3}article>p,article details{font-size:14px}
+#catalog{margin:6px 0}article details{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
+#lab{width:min(1190px,97vw);max-height:95dvh}#lab header{padding:12px 18px;background:#0c1724}
+#modes{padding:10px 14px;border-bottom:1px solid var(--line)}#study{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}
+#diagram,#read{min-width:0;padding:15px 18px}#diagram{border-radius:0 0 0 16px}
+#read{overflow-wrap:anywhere}#partName{font-size:23px;line-height:1.2}#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));scrollbar-width:thin;scrollbar-color:#47667c transparent;gap:5px}
+#parts button{margin:0;line-height:1.3}#diagram .source,#hint3{color:#a9c1d5;margin:8px 0;font-size:12px}
+#browse{display:none}#empty{color:#aec4d5;font-size:14px;padding:10px}#empty[hidden]{display:none}
+@media(min-width:901px){#lab[open]{display:flex;flex-direction:column;overflow:hidden}#study{min-height:0;flex:1;overflow:hidden}#diagram,#read{max-height:100%;overflow:auto;scrollbar-width:thin;align-self:stretch}#parts{max-height:none}#diagram .viewport,#stage{height:clamp(205px,calc(95dvh - 365px),64dvh)}}
+@media(max-width:900px){
+body>header{height:54px;padding:0 11px;gap:7px}body>header strong{font-size:16px}body>header select,#quiz{font-size:13px;padding:7px}
+main{height:auto;display:flex;flex-direction:column}nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:9px 11px;border:0;border-bottom:1px solid var(--line);overflow:visible}
+nav>small:first-child{display:none}#find{grid-column:1/3;font-size:16px;padding-block:7px}#browse{display:block;order:-1;width:auto;text-align:center;border:1px solid #396359;color:var(--accent)}
+#sys,#unit,#home{font-size:13px;margin:0;padding:8px 5px;overflow:hidden;text-overflow:ellipsis}
+#home{width:auto}#shortcut,#count,#list,#empty{grid-column:1/-1}
+nav:not(.expanded) :is(#shortcut,#count,#list,#empty){display:none}
+nav.expanded #count{display:block;margin:0;padding:5px}
+nav.expanded #list{max-height:32dvh;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:3px}
+#list button{font-size:13px;background:#142638;margin:0}
+section,section.inspect{height:55dvh;min-height:315px;padding-bottom:52px}
+section.inspect{padding-top:85px}#piece{padding:0 74px}
+#msg{left:10px;font-size:12px}footer{bottom:7px}footer button{padding:7px}
+article{padding:16px;border:0;border-top:1px solid var(--line);overflow:visible}#desc{font-size:15px}
+#study{display:flex;flex-direction:column}#diagram,#read{width:100%;padding:10px 13px}#diagram .viewport,#stage{height:37dvh;min-height:185px}
+#lab header{padding:9px 12px}#modes{padding:6px 10px;gap:4px}#lab button{font-size:13px}#parts{max-height:36dvh}
+#diagram .source{margin:6px 0}#partName{margin:5px 0;font-size:20px}#read hr{margin:13px 0}
+}
+@media(max-width:410px){body>header strong{font-size:14px}body>header select,#quiz{font-size:12px;padding:6px 4px}#home{font-size:0}#home:before{content:'↺';font-size:17px}#piece{text-align:left;padding:0 73px 0 7px}#tools{gap:3px}#tools button{font-size:12px}#lab button{font-size:12px}#expand{padding:6px}}
+body.wide{overflow:hidden}body.wide section{position:fixed;inset:0;height:100dvh;min-height:0;z-index:50}
+body.wide section.inspect{padding-top:86px}body:has(dialog[open]){overflow:hidden}
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as T from 'three'
@@ -202,6 +268,7 @@ mesh.material.emissive.setHex(state==='context'&&i===active?0x613109:0)
 draw()
 }
 function info(i){
+$('read').scrollTop=0
 const p=pieces[i]
 $('partName').textContent=p?p.name:r.n
 $('explain').textContent=p?p.desc:r.d
@@ -367,12 +434,14 @@ let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAt
 }
 }
 function internal(r){
+$('read').scrollTop=0;$('diagram').scrollTop=0;
 $('labtitle').textContent=r.n+(r.i===41?' · Corte 3D':' · Interior')
 groups=r.i===41?cardiac:[['Organización interna',organs[r.i]]]
 $('sources').innerHTML=r.i===41?'<a target="_blank" href="https://www.nhlbi.nih.gov/es/salud/corazon/flujo-sanguineo">Flujo · NHLBI</a> · <a target="_blank" href="https://www.nhlbi.nih.gov/health/heart/heart-beats">Conducción</a> · <a target="_blank" href="https://www.ncbi.nlm.nih.gov/books/NBK535355/">Circulación coronaria · NCBI</a>':'<a target="_blank" href="https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction">Lectura complementaria · OpenStax</a>'
 $('lab').showModal();if(r.i===41)showPart(0,0);else{explorer??=organScene();explorer.startModel(r)}
 }
 function showPart(m,j){
+$('read').scrollTop=0
 mode=m;index=j
 const [title,items]=groups[m],heart=groups===cardiac
 $('modes').replaceChildren();$('parts').replaceChildren()
@@ -392,8 +461,30 @@ $('closeLab').onclick=()=>$('lab').close()
 $('openLab').onclick=()=>internal(selected)
 $('shortcut').onclick=()=>{if(!root)return;unit.selectedIndex=0;sys.value='Cardiovascular';q.value='';refresh();choose(rows.find(x=>x.i===41));internal(selected)}
 
+const navPanel=document.querySelector('nav'),articlePanel=document.querySelector('article')
+function browse(open){
+navPanel.classList.toggle('expanded',open)
+$('browse').textContent=open?'Cerrar ▴':'Lista ▾'
+$('browse').setAttribute('aria-expanded',String(open))
+}
+$('browse').onclick=()=>browse(!navPanel.classList.contains('expanded'))
+function wide(on){
+document.body.classList.toggle('wide',on)
+$('expand').textContent=on?'↙ Reducir':'⛶ Ampliar'
+$('expand').setAttribute('aria-pressed',String(on))
+}
+$('expand').onclick=()=>wide(!document.body.classList.contains('wide'))
+document.addEventListener('keydown',e=>{
+if(e.key==='Escape'&&document.body.classList.contains('wide')&&!$('lab').open){wide(false);e.stopImmediatePropagation()}
+},true)
+q.addEventListener('input',()=>browse(true))
+q.addEventListener('focus',()=>browse(true))
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&shown.length){e.preventDefault();q.blur();choose([...shown].sort((a,b)=>a.n.localeCompare(b.n,'es'))[0])}})
+for(let id of ['front','side','back'])$(id).addEventListener('click',()=>{for(let key of ['front','side','back'])$(key).classList.toggle('on',key===id)})
+cv.addEventListener('pointerdown',()=>{for(let id of ['front','side','back'])$(id).classList.remove('on')})
 function choose(r,quiz=false){
 if(!r)return
+browse(false);articlePanel.scrollTop=0;if(quiz)wide(false);if(innerWidth<=900)q.blur()
 $('openLab').hidden=quiz||!(r.i===41||organs[r.i]);$('openLab').textContent=r.i===41?'Ver corazón por dentro':'Ver estructura interna';selected=r;testing=quiz;isolated=!quiz;
 $('tools').hidden=quiz;cv.parentElement.classList.toggle('inspect',!quiz)
 $('piece').textContent=quiz?'':r.n
@@ -413,9 +504,9 @@ const page=({64:25,65:123,66:190,67:136,68:144,71:38,72:153,73:42,74:178,75:126,
 $('ref').innerHTML=page&&!quiz?'<a target="_blank" href="https://archive.org/details/anatomiaquiroz43atomo1/page/n168/mode/1up">Quiroz · Tomo I</a> · p. '+page+' (impresa)':''
 $('list').hidden=quiz;$('list').style.display=quiz?'none':''
 for(const b of $('list').children)b.classList.toggle('on',b.dataset.key===r.key)
-paint();fit([r]);if(innerWidth<=900)cv.parentElement.scrollIntoView({block:'start'})
+paint();fit([r]);if(innerWidth<=900&&!document.body.classList.contains('wide'))cv.parentElement.scrollIntoView({block:'start'})
 }
-function backToList(){refresh();if(innerWidth<=900)document.querySelector('nav').scrollIntoView({block:'start'})}
+function backToList(){wide(false);refresh();browse(true);if(innerWidth<=900)document.querySelector('nav').scrollIntoView({block:'start'})}
 $('return').onclick=backToList
 $('toggle').onclick=()=>{isolated=!isolated;$('toggle').textContent=isolated?'En contexto':'Aislar';paint();fit(isolated?[selected]:shown)}
 for(const [id,step] of [['prev',-1],['next',1]])$(id).onclick=()=>{const a=[...shown].sort((x,y)=>x.n.localeCompare(y.n,'es'));choose(a[(a.indexOf(selected)+step+a.length)%a.length])}
@@ -430,6 +521,7 @@ if(!a.length)a=shown
 choose(a[Math.floor(Math.random()*a.length)],true)
 }
 function refresh(){
+articlePanel.scrollTop=0;for(let i of ['front','side','back'])$(i).classList.toggle('on',i==='front')
 $('openLab').hidden=true;$('shortcut').disabled=!root;
 if(!root)return
 $('tools').hidden=true;cv.parentElement.classList.remove('inspect');$('meta').textContent='';$('tip').hidden=true
@@ -441,14 +533,15 @@ shown=rows.filter(r=>term?norm(r.n+' '+r.key).includes(term):(!+unit.value||r.u=
 $('list').replaceChildren()
 for(const r of [...shown].sort((a,b)=>a.n.localeCompare(b.n,'es'))){
 let b=document.createElement('button');b.style.setProperty('--c',r.color);b.dataset.key=r.key;b.textContent=r.n;b.onclick=()=>choose(r);$('list').append(b)}
+$('empty').hidden=shown.length>0;$('list').scrollTop=0
 $('count').textContent=shown.length+' ESTRUCTURAS'
 $('msg').textContent=shown.length?($('sex').value==='male'?'Masculino':'Femenino')+'   /   '+(term?'Búsqueda':sys.value):'Sin coincidencias. Cambia de filtro.'
 $('tag').textContent='GUÍA DE ESTUDIO';$('title').textContent=term?'Resultados':sys.value
 $('desc').textContent=['Toca una pieza para aislarla y leer su ficha. Usa «En contexto» para ubicarla o las flechas para cambiar de pieza. La vista general deja la piel y los vasos en sus propias capas.','Reconoce las cinturas y los relieves óseos. Sigue el recorrido desde el hombro hasta la mano y explora después cuello y dorso.','Distingue el neurocráneo y la cara. Sitúa el cerebelo detrás del tronco encefálico y sigue su relación con la médula.','Usa el diafragma como referencia. Compara el mediastino y las cavidades pleurales antes de pasar al abdomen.','Localiza el acetábulo y sigue el eje del miembro inferior. Compara las relaciones de vejiga y genitales al cambiar de modelo.'][+unit.value]
 $('actions').replaceChildren();$('ref').textContent='';paint();fit(shown)
 }
-$('sex').onchange=load;sys.onchange=unit.onchange=()=>{q.value='';refresh()};q.oninput=refresh
-$('home').onclick=()=>{q.value='';unit.selectedIndex=sys.selectedIndex=0;refresh()}
+$('sex').onchange=load;sys.onchange=unit.onchange=()=>{browse(false);q.value='';refresh()};q.oninput=refresh
+$('home').onclick=()=>{browse(false);q.value='';unit.selectedIndex=sys.selectedIndex=0;refresh()}
 $('quiz').onclick=practice
 for(const [id,dir] of Object.entries({front:[0,0,1],side:[1,0,0],back:[0,0,-1]}))$(id).onclick=()=>fit(selected&&(isolated||testing)?[selected]:shown,dir)
 for(const [id,z] of [['in',.75],['out',1.33]])$(id).onclick=()=>{camera.position.sub(orbit.target).multiplyScalar(z).add(orbit.target);orbit.update()}
