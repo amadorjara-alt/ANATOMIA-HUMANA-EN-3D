@@ -179,9 +179,212 @@ if(!fabric)program.fragmentShader=program.fragmentShader.replace('#include <norm
 };return mat}
 function prepareFigure(){const skin=rows.find(r=>r.i===82);if(!skin)return;skin.n='Cuerpo completo';skin.d='Arrastra para girar la figura. Elige una capa o selecciona un órgano para estudiarlo por separado.';let box=new T.Box3();for(let o of skin.mesh)box.expandByObject(o,true);bodyFrame.value.set(box.min.y,box.max.y-box.min.y);tailor(skin,box.min.y,box.max.y-box.min.y);for(let r of rows)r.color='#'+new T.Color(tone(r.i)).getHexString();}
 
+// Adult female exterior for open-anatomy-3d 0.1.0. Landmarks are fractions
+// of standing height in the GLB frame. Preserve its face, ears, hands and joints.
+function dressFemale(skin,lo,H){
+ const m=skin.mesh[0], src=m.geometry, p=src.attributes.position, idx=src.index;
+ const V=T.Vector3, tau=2*Math.PI, {sin,cos,exp,pow,abs,min,max}=Math;
+ const sat=x=>min(1,max(0,x)),ramp=(a,b,x)=>{let t=sat((x-a)/(b-a));return t*t*(3-2*t)};
+ const points=[],hand=new Float32Array(p.count),links=Array.from({length:p.count},()=>[]);
+ const local=root.matrixWorld.clone().invert();
+ for(let i=0;i<p.count;i++){
+   let a=new V().fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);
+   a.y-=lo;points.push(a.divideScalar(H));
+ }
+ // Connected components below the upper arm distinguish fingers from thighs
+ // even where the two overlap in a front or side projection.
+ const stack=[];
+ for(let i=0;i<idx.count;i+=3){
+   for(let j=0;j<3;j++){
+     const a=idx.getX(i+j),b=idx.getX(i+(j+1)%3);
+     if(points[a].y<.691 && points[b].y<.691){links[a].push(b);links[b].push(a)}
+   }
+ }
+ points.forEach(({x,y},i)=>{if(y>.44&&y<.66&&abs(x)>.12)stack.push(i)});
+ while(stack.length){let i=stack.pop();if(hand[i])continue;hand[i]=1;for(let k of links[i])if(!hand[k])stack.push(k)}
+ // Float coordinates avoid writing transformed positions into normalized Int16.
+ // Smooth the clothing envelope only. The underlying anatomical layers are untouched.
+ const g=new T.BufferGeometry(),xyz=[];
+ points.forEach(({x,y,z},i)=>{
+   const X=abs(x);
+   // Relax the corners of the mouth without moving the jaw or skull.
+   if(y>.879&&y<.913&&z>.03)y+=.0018*ramp(0,.016,X)*(1-ramp(.016,.028,X))*exp(-(((y-.897)/.008)**2));
+   if(!hand[i] && y>.34 && y<.85){
+     const front=ramp(.008,.041,z),back=1-ramp(-.068,-.026,z);
+     const torso=ramp(.55,.62,y)*(1-ramp(.78,.833,y))*(1-ramp(.068,.089,X));
+     const chest=exp(-(((y-.731)/.046)**2));
+     const fabric=.055-.012*((y-.675)/.098)**2+.015*chest-.011*(X/.07)**2;
+     z+=(fabric-z)*front*torso*ramp(.665,.706,y);
+     const seat=ramp(.42,.48,y)*(1-ramp(.535,.583,y));
+     z-=.011*back*seat*(1-ramp(.0,.032,X));
+     const panel=ramp(.427,.481,y)*(1-ramp(.50,.564,y))*(1-ramp(.016,.068,X));
+     z+=ramp(-.024,.023,z)*panel*(.044-z);
+     const hem=ramp(.54,.569,y)*(1-ramp(.57,.67,y));
+     x*=1+hem*.026;z+=hem*(front-back)*.003;
+   }
+   xyz.push(x,y,z)
+ });
+ g.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+ g.setAttribute('forearm',new T.BufferAttribute(hand,1));
+ g.setIndex(idx.clone());g.computeVertexNormals();
+ const world=new T.Matrix4().makeScale(H,H,H).setPosition(0,lo,0);
+ g.applyMatrix4(m.matrixWorld.clone().invert().multiply(world));
+ m.geometry=g;src.dispose();m.material.dispose();
+ function cloth(color,roughness,kind,code){
+   const mat=new T.MeshStandardMaterial({color,roughness,side:T.DoubleSide});
+   mat.customProgramCacheKey=()=> 'study-female-'+kind;
+   mat.onBeforeCompile=s=>{
+     s.uniforms.uFrame=bodyFrame;
+     const common='varying vec3 vBody; varying float vArm;\n';
+     s.vertexShader=common+'uniform vec2 uFrame;'+(kind==='body'?'attribute float forearm;':'')+'\n'+s.vertexShader.replace('#include <begin_vertex>',
+       '#include <begin_vertex>\nvBody=((modelMatrix*vec4(position,1.)).xyz-vec3(0.,uFrame.x,0.))/uFrame.y;vArm='+(kind==='body'?'forearm;':'0.;'));
+     s.fragmentShader=common+`
+       float softLine(float d,float w){float a=max(.00004,fwidth(d)*.6);return 1.-smoothstep(w-a,w+a,abs(d));}
+       float speck(vec2 uv){vec3 q=fract(uv.xyx*vec3(.1031,.1137,.1379));q+=dot(q,q.yzx+19.19);return fract((q.x+q.y)*q.z);}
+       float fall(float v){return exp(-v*v);}
+     `+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+
+       'vec3 b=vBody;float h=b.y;float x=abs(b.x);float z=b.z;vec3 tint=diffuseColor.rgb;\n'+code+'\ndiffuseColor.rgb=tint;\n');
+   };
+   return mat
+ }
+ m.material=cloth(0xc58b6d,.68,'body',`
+    float collar=.844 + .154*x - .020*smoothstep(-.028,.008,z);
+    float belt=.567+.006*fall(x/.056);
+    if(h<.044) discard;
+    if(h<collar && !(vArm>.5 && h<.645)){
+      if(h>belt){
+        float seam=x-.049-.036*smoothstep(.59,.81,h);
+        vec3 teal=mix(vec3(.009,.113,.131),vec3(.013,.265,.263),smoothstep(.56,.86,h));
+        tint=mix(teal,vec3(.008,.072,.104),smoothstep(-.0005,.0005,seam));
+        tint+=vec3(.023,.09,.09)*softLine(seam+.002,.00055);
+        float trim=max(smoothstep(collar-.011,collar-.009,h),1.-smoothstep(belt+.009,belt+.011,h));
+        if(vArm>.5 && h<.656)trim=1.;
+        tint=mix(tint,vec3(.008,.068,.082),trim);
+        if(z>.0 && h>.729)tint=mix(tint,vec3(.012,.053,.065),softLine(b.x,.0022));
+        
+        float tape=h-.776-.235*x;
+        tint=mix(tint,vec3(.31,.73,.64),softLine(tape,.0014));
+        if(z>.0 && h>.73)tint=mix(tint,vec3(.14,.28,.28),softLine(b.x,.00053));
+        tint*=1.+.038*sin(530.*h+sin(80.*x)) * fall((h-.60)/.044);
+      }else{
+        tint=mix(vec3(.012,.022,.044),vec3(.027,.053,.088),smoothstep(.06,.52,h));
+        if(h>belt-.024 || h<.076)tint*=.55;
+        float side=z+.018+.006*sin(19.*h);
+        if(x>.082 && h<belt-.024 && h>.076){
+          tint=mix(tint,vec3(.022,.106,.136),softLine(side,.007));
+          tint=mix(tint,vec3(.106,.36,.36),softLine(side-.006,.00065));
+        }
+      }
+      tint*=.968+.064*speck(floor((b.xy+z*.35)*3300.));
+    }else if(h>.865 && z>.018){
+      float eye=(x-.0184)/.0091;
+      float eyeline=.935+.0009*eye;
+      float eyeShade=fall(eye*.86)*fall((h-.935)/.0055);
+      tint*=1.-.25*eyeShade;
+      tint*=1.-.18*fall((h-.969+.026*pow(x/.044,2.))/.007);
+      tint+=vec3(.025,.004,.003)*fall((h-.916)/.008)*fall(x/.011);
+      tint=mix(tint,vec3(.50,.166,.113),.32*fall((x-.026)/.013)*fall((h-.918)/.009));
+      float browX=(x-.0196)/.0135;
+      float browY=.9445+.0019*fall((browX-.28)*1.9)-.0026*pow(max(0.,browX),2.);
+      float browFiber=sin(10900.*x-4700.*h+3.*sin(7430.*x));
+      float brow=exp(-pow(abs((h-browY+.00011*browFiber)/(.00152-.00062*clamp(browX,-1.,1.))),3.))*(1.-smoothstep(.59,1.04,abs(browX)));
+      tint=mix(tint,vec3(.041,.018,.011),brow*(.82+.066*browFiber));
+      float lash=softLine(h-eyeline-.00262*sqrt(max(0.,1.-eye*eye)),.00042)*(1.-smoothstep(.81,1.,abs(eye)));
+      tint=mix(tint,vec3(.020,.008,.006),lash*.92);
+      float u=x/.0159;
+      float mouth=.8969+.00026*sin(4.*u)+.0018*smoothstep(0.,1.,u);
+      float halfWidth=(1.-smoothstep(.10,1.04,u));
+      float upper=.0050*halfWidth+.0011*fall((u-.30)/.19);
+      float lower=.0058*halfWidth;
+      float lip=smoothstep(mouth-lower-.00065,mouth-lower+.00065,h)*(1.-smoothstep(mouth+upper-.00065,mouth+upper+.00065,h))*(1.-smoothstep(.78,1.05,u));
+      tint=mix(tint,mix(vec3(.40,.106,.091),vec3(.245,.052,.046),smoothstep(mouth-.001,mouth+.001,h)),lip*.78);
+      tint*=1.-.65*softLine(h-mouth,.00042)*(1.-smoothstep(.7,1.,u));
+      tint*=1.-.54*fall((x-.007)/.0028)*fall((h-.9111)/.0012);
+      tint*=.987+.026*speck(floor(b.xy*5400.));
+    }
+ `);
+ function add(geo,mat){
+   geo.applyMatrix4(local.clone().multiply(world));
+   let o=new T.Mesh(geo,mat);o.userData.part=skin;skin.mesh.push(o);root.add(o);return o
+ }
+ function lathe(U,N,at,mat){
+   const coords=[],faces=[];
+   for(let j=0;j<=N;j++)for(let i=0;i<U;i++){
+     coords.push(...at(tau*i/U,j/N));
+     if(j){let a=j*U+i,b=j*U+(i+1)%U;faces.push(a-U,b-U,a,b-U,b,a)}
+   }
+   const geo=new T.BufferGeometry();
+   geo.setAttribute('position',new T.Float32BufferAttribute(coords,3));geo.setIndex(faces);geo.computeVertexNormals();
+   return add(geo,mat)
+ }
+ // The eyelids of the source mesh surround empty sockets.
+ for(const sign of [-1,1]){
+   const eye=cloth(0xf5ebe0,.25,'eyes',`
+     vec2 q=vec2(x-.01795,h-.93522);
+     float d=length(q);
+     float grain=.5+.5*sin(atan(q.y,q.x)*43.+d*4200.);
+     vec3 iris=mix(vec3(.043,.018,.008),vec3(.195,.081,.026),grain*fall((d-.0022)/.001));
+     iris*=1.-.77*smoothstep(.00265,.00345,d);
+     iris=mix(vec3(.003,.002,.002),iris,smoothstep(.00141,.00166,d));
+     tint=mix(tint,iris,1.-smoothstep(.00345,.00369,d));
+     tint*=.69-.36*smoothstep(.935,.9376,h);
+     tint+=vec3(.95)*fall(length(vec2(b.x-sign(b.x)*.01795+.00085,h-.93622))/.0004);
+   `);
+   add(new T.SphereGeometry(.00895,48,32).translate(sign*.01795,.93475,.03416),eye);
+ }
+ // Hair follows the cranial envelope and gathers into a low, swept knot.
+ const hair=cloth(0x38231e,.74,'hair',`
+    float a=atan(b.x,h-.924-.24*(z+.06));
+    float strand=a+.013*sin(8.*a+z*36.)+.7*z;
+    float f=sin(strand*143.)*.12+sin(strand*271.+2.)*.13+sin(strand*519.)*.09;
+    tint*=.92+f+.13*sin(a*22.)+.10*speck(floor(b.xy*2600.));
+ `);
+ const cap=[
+ [.884,.025,-.031,-.056],[.901,.036,-.008,-.06],[.92,.043,.024,-.068],
+ [.94,.047,.042,-.072],[.95,.047,.054,-.072],[.963,.046,.057,-.070],
+ [.975,.043,.053,-.065],[.987,.038,.044,-.054],[.996,.031,.034,-.043],
+ [1.003,.022,.023,-.032],[1.007,.012,.011,-.021],[1.009,0,-.005,-.005]];
+ function profile(rows,h){
+   let k=1;while(k<rows.length-1&&h>rows[k][0])k++;
+   let l=rows[k-1],r=rows[k],u=sat((h-l[0])/(r[0]-l[0]));
+   const prev=rows[max(0,k-2)],next=rows[min(rows.length-1,k+1)];
+   return l.slice(1).map((t,i)=>{
+     const d=r[0]-l[0],a=d*(r[i+1]-prev[i+1])/(r[0]-prev[0]),b=d*(next[i+1]-t)/(next[0]-l[0]);
+     return t+(r[i+1]-t)*u*u*(3-2*u)+u*(1-u)*(a*(1-u)-b*u)
+   })
+ }
+ lathe(164,68,(a,v)=>{
+   const c=cos(a),s=sin(a);
+   const edge=.940+.030*pow(max(c,0),1.5)-.047*pow(max(-c,0),1.14)-.017*exp(-(((c-.37)/.16)**2))+.0014*sin(a*5)-.002*exp(-(((s+.1)/.18)**2));
+   let y=edge+(1.009-edge)*sin(v*Math.PI/2),[w,f,b]=profile(cap,y);
+   let r=1+(.004*sin(31*a+3*v)+.002*sin(62*a-4*v))*cos(v*Math.PI/2);
+   r*=.862+.138*ramp(0,.135,v);
+   return [w*s*r,y-.003*exp(-(((v-.07)/.075)**2)),(f+b)*.5+(f-b)*.5*c*r];
+ },hair);
+ lathe(100,54,(a,v)=>{
+   let t=(v-.5)*Math.PI,k=cos(t)*(1+.042*sin(13*a+6*t)+.023*sin(25*a+5*t));
+   return [.030*sin(a)*k,.914+.028*sin(t),-.068+.026*cos(a)*k];
+ },hair);
+ // Footwear follows heel, arch, toe box and ankle rather than spherical caps.
+ const shoe=cloth(0x1c4452,.8,'trainers',`
+    if(h<.011)tint=vec3(.53,.68,.68);
+    else if(h<.014)tint=vec3(.023,.12,.14);
+    else if(h<.019)tint=vec3(.07,.26,.27);
+    else if(z>.002 && z<.043 && abs(x-.083)<.013)tint=mix(tint,vec3(.53,.75,.7),softLine(sin(z*380.),.35));
+    else if(h>.049)tint=vec3(.012,.036,.053);
+ `);
+ const sole=[[-.047,.0001,.016],[-.041,.016,.045],[-.025,.023,.058],[-.005,.024,.058],[.016,.023,.048],[.035,.026,.039],[.060,.030,.03],[.080,.029,.026],[.095,.018,.021],[.099,.0001,.014]];
+ for(const sign of [-1,1])lathe(48,68,(a,v)=>{
+    let z=-.047+v*.146,[w,h]=profile(sole,z),s=sin(a),c=cos(a);
+    return [sign*(.083-.006*ramp(.046,.099,z))+w*Math.sign(s)*pow(abs(s),.685),.0002+(h-.0002)*(.5+.5*Math.sign(c)*pow(abs(c),c<0?.28:.82)),z]
+ },shoe);
+ root.updateMatrixWorld(true)
+}
+
 // The exterior avatar is a separate, clothed study figure in height-normalized coordinates.
 function tailor(skin,lo,H){
- const female=$('sex').value==='female',tau=Math.PI*2,{sin,cos,sqrt,abs,pow,max,min}=Math;
+ if($('sex').value==='female')return dressFemale(skin,lo,H);
+ const tau=Math.PI*2,{sin,cos,sqrt,abs,pow,max,min}=Math;
  const body=[],tmp=new T.Vector3();for(const m of skin.mesh){const a=m.geometry.getAttribute('position');for(let i=0;i<a.count;i++){tmp.fromBufferAttribute(a,i).applyMatrix4(m.matrixWorld);body.push([tmp.x/H,(tmp.y-lo)/H,tmp.z/H])}}
  function cross(h,x0=0,x1=.1,d=.012){let back=1,front=-1,l=1,r=-1;for(let [x,y,z] of body)if(abs(y-h)<d&&x>=x0&&x<x1){l=min(l,x);r=max(r,x);back=min(back,z);front=max(front,z)}return {x:(l+r)*.5,z:(front+back)*.5,front,back,l,r}}
  const neck=cross(.859,-.032,.032,.007),hip=cross(.509,0,.09),chest=cross(.723,0,.076),waist=cross(.60,0,.07),cz=neck.z+.009;
@@ -191,7 +394,7 @@ function tailor(skin,lo,H){
  function oval(x,y,z,a,b,c,t,tilt=0){return put(new T.SphereGeometry(1,36,24).scale(a,b,c).rotateZ(tilt).translate(x,y,z),t)}
  function line(points,r,t){return put(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p))),28,r,8,false),t)}
  function interp(A,h){let i=1;while(i<A.length-1&&h>A[i][0])i++;let a=A[i-1],b=A[i],l=A[max(0,i-2)],r=A[min(i+1,A.length-1)],s=min(1,max(0,(h-a[0])/(b[0]-a[0])));return a.slice(1).map((v,k)=>{let n=k+1,t=b[n];return v+s*.5*(t-l[n]+s*(2*l[n]-5*v+4*t-r[n]+s*(3*(v-t)+r[n]-l[n])))})}
- let F=female?.96:1;const shape=[[.864,.001,.033,.03],[.87,.019,.044,.003],[.887,.032,.049,-.021],[.91,.039,.052,-.045],[.932,.042,.051,-.056],[.951,.042,.048,-.058],[.971,.038,.042,-.05],[.989,.027,.028,-.037],[.999,.002,-.003,-.005]];
+ const F=1;const shape=[[.864,.001,.033,.03],[.87,.019,.044,.003],[.887,.032,.049,-.021],[.91,.039,.052,-.045],[.932,.042,.051,-.056],[.951,.042,.048,-.058],[.971,.038,.042,-.05],[.989,.027,.028,-.037],[.999,.002,-.003,-.005]];
  const gauss=(v,s)=>Math.exp(-v*v/(s*s));
  function relief(x,y){return .013*gauss(x,.006)*gauss(y-.908,.009)+.005*gauss(x,.005)*gauss(y-.918,.016)+.004*gauss(abs(x)-.005,.003)*gauss(y-.906,.003)+.0028*gauss(abs(x)-.021,.014)*gauss(y-.907,.011)-.002*gauss(abs(x)-.017,.012)*gauss(y-.925,.007)+.002*gauss(y-.936,.006)*gauss(abs(x)-.019,.015)+.003*gauss(x,.013)*gauss(y-.891,.009)+.002*gauss(y-.876,.005)*gauss(x,.013)}
  function faceAt(x,y){let [a,f,b]=interp(shape,y);return cz+(f+b)*.5+(f-b)*.5*sqrt(max(0,1-pow(x/(a*F),2)))+relief(x,y)}
@@ -210,13 +413,13 @@ function tailor(skin,lo,H){
  let nx=.0045*s;oval(nx,.9045,faceAt(nx,.9045)+.0001,.00165,.00065,.00065,0x965843);
  }
  const smile=t=>.891+.00385*t*t;
- grid(42,12,(u,v)=>{let t=u*2-1,x=.0147*t,y=smile(t)+(1-t*t)*(.0068*(v-.55)+.0009*sin(abs(t)*7));return [x,y,faceAt(x,y)+.00045+.0009*sin(v*Math.PI)]},female?0xbf6660:0xb86e60);
+ grid(42,12,(u,v)=>{let t=u*2-1,x=.0147*t,y=smile(t)+(1-t*t)*(.0068*(v-.55)+.0009*sin(abs(t)*7));return [x,y,faceAt(x,y)+.00045+.0009*sin(v*Math.PI)]},0xb86e60);
  line([-1,-.66,-.3,0,.3,.66,1].map(t=>[.0147*t,smile(t),faceAt(.0147*t,smile(t))+.00139]),.00048,0x87463e);
  function hairline(a){let c=cos(a);return .914+.042*c-.007*sin(a*2.4)*max(0,c)+.005*cos(3*a)*max(0,c)}
  function hairAt(a,v){let y=hairline(a)+(.999-hairline(a))*v,[r,f,b]=interp(shape,y);let q=(1-v*v)*(.0038+.003*max(0,cos(a))*(1-.7*sin(a)));return [sin(a)*(r*F+q)-.005*v,y+.008*v+.004*sin(v*3.14)*max(0,cos(a)),cz+(f+b)*.5+((f-b)*.5+q)*cos(a)]}
  grid(94,38,(u,v)=>hairAt(tau*(u-.5),v),'hair');oval(-.005,1,cz-.005,.018,.0074,.022,'hair');
  for(let i=-12;i<=12;i++){let a=i/12*1.53;line([0,.24,.5,.75,.95].map(v=>hairAt(a-.28*sin(v*3.14),v)),.00086,i%3===0?0x50362a:0x402923)}
- if(female){oval(0,.963,cz-.062,.029,.028,.027,'hair');oval(0,.966,cz-.05,.023,.022,.021,0x1d484f)}
+
 
  // A fitted training top, shorts with separate legs and running shoes.
  const depth=c=>max(.062,min(.092,(c.front-c.back)/2+.007));
