@@ -200,16 +200,16 @@ function addLandmarks(){
  const nerve=make(100,'Nervios espinales',2,'#ffcf59','Ramos segmentarios junto a la columna. Los trazos indican la distribución general, sin individualizar cada raíz.'),arm=make(101,'Plexo braquial y ramas',1,'#ffd565','Del cuello a la axila y el miembro superior. Se muestran trayectos principales simplificados.'),leg=make(102,'Plexo lumbosacro y ramas',4,'#ffd565','Los trayectos orientativos alcanzan la cara anterior y posterior de los miembros inferiores.'),thy=make(103,'Tiroides',1,'#e39976','Bajo la laringe, rodea parcialmente el inicio de la tráquea.'),pt=make(104,'Paratiroides',1,'#ffe192','Se representan cuatro glándulas sobre la cara posterior tiroidea.'),nodes=make(105,'Ganglios linfáticos',3,'#92df99','Grupos de referencia en cuello, axilas e ingles. Se indica su distribución regional.'),ear=make(106,'Oído',2,'#e8ba96','Se señalan los conductos auditivos externos y la región del oído en el hueso temporal.');
  const [,zc]=center(64,.835,-.023),[,zt]=center(80,.69,-.05),[,zl]=center(71,.59,-.035),[ly,lz]=center(44,.84,.02),[ey,ez]=center(38,.93,.035),ty=ly-.022,tz=lz-.001;
  tube(thy,[[-.009,ty-.002,tz],[0,ty-.005,tz+.006],[.009,ty-.002,tz]],.0037);
- for(let s of [-1,1]){let x=a=>a*s,ank=female?.077:.052,knee=female?.072:.045,wrist=female?.136:.148;
+ for(let s of [-1,1]){let x=a=>a*s,ank=female?.078:.052,knee=female?.066:.045,wrist=female?.124:.148;
  oval(thy,x(.0085),ty,tz,.0058,.014,.0056);for(let j of [-1,1])oval(pt,x(.009),ty+j*.006,tz-.005,.00175,.002,.0013);
- tube(ear,[[x(.045),ey-.011,ez-.041],[x(.037),ey-.012,ez-.039],[x(.029),ey-.01,ez-.039]],.0024);
+ tube(ear,[[x(.042),ey-.011,ez-.041],[x(.037),ey-.012,ez-.039],[x(.029),ey-.01,ez-.039]],.0024);
  for(let j=0;j<8;j++){let y=.873-.0095*j;tube(nerve,[[0,y,zc],[x(.014),y-.002,zc],[x(.028),y-.008,zc+.005]],.0014)}
  for(let j=0;j<12;j++){let y=.796-j*.0149,z=zc+(zt-zc)*Math.sin((j+1)/13*Math.PI*.87);tube(nerve,[[0,y,z],[x(.024),y-.006,z],[x(.06),y-.017,z+.008],[x(.077),y-.032,z+.033]],.00135)}
  for(let j=0;j<5;j++){let y=.62-j*.016;tube(nerve,[[0,y,zl],[x(.018),y-.011,zl],[x(.036),y-.031,zl+.011]],.0014)}
  for(let j=0;j<5;j++)tube(arm,[[x(.009),.838-.009*j,zc],[x(.045),.813-.005*j,zc+.009],[x(.085),.787-.003*j,-.005],[x(.102),.762,-.008]],.0019);
- for(let j=-1;j<2;j++){tube(arm,[[x(.102),.762,-.008],[x(.114+j*.005),.713,-.005+j*.006],[x(.123+j*.006),.66,-.011+j*.009],[x(wrist-.01+j*.006),.584,-.004],[x(wrist+j*.006),.51,.002],[x(wrist+.008+j*.009),.466,.013]],.0019)}
- tube(leg,[[0,.595,zl],[x(.029),.55,zl],[x(.056),.487,-.04],[x(knee),.36,-.043],[x(knee),.267,-.031],[x(ank),.15,-.045],[x(ank),.048,-.029],[x(ank),.025,.03]],.0029);
- tube(leg,[[0,.59,zl],[x(.04),.539,.003],[x(.054),.48,.016],[x(knee-.005),.35,.009],[x(knee-.01),.267,.005]],.002);
+ for(let j=-1;j<2;j++){tube(arm,[[x(.102),.762,-.008],[x((female?.108:.114)+j*.005),.713,-.005+j*.006],[x((female?.113:.123)+j*.006),.66,-.011+j*.009],[x(wrist-(female?.004:.01)+j*.006),.584,-.004],[x(wrist+j*.006),.51,.002],[x(wrist+(female?.003:.008)+j*(female?.005:.009)),.466,.013]],.0019)}
+ tube(leg,[[0,.595,zl],[x(.029),.55,zl],[x(female?.059:.056),.487,-.04],[x(knee),.36,-.043],[x(knee),.267,-.031],[x(ank),.15,-.045],[x(ank),.048,-.029],[x(ank),.025,.03]],.0029);
+ tube(leg,[[0,.59,zl],[x(.04),.539,.003],[x(female?.057:.054),.48,.016],[x(knee-.005),.35,.009],[x(knee-.005),.267,.005]],.002);
  for(let j=0;j<6;j++){let t=j%2;oval(nodes,x(.024+t*.006),.855-.009*j,zc+.012+t*.006,.0038,.005,.003);oval(nodes,x(.081+t*.007),.77-.007*j,-.004+t*.012,.004,.006,.0035);oval(nodes,x(.026+.006*j),.529-.006*j,.03+t*.005,.0048,.005,.0038)}
  }root.updateMatrixWorld(true)
 }
@@ -874,7 +874,7 @@ function searchText(r){let f=fichaDe(r);return norm([r.n,r.key,...(f?.slice(0,2)
 function sectionNote(r){let target=$('learn');target.replaceChildren();if(testing)return;
 if(r){let f=fichaDe(r);if(!f)return;
 let detail=organs[r.i]||[];
-target.innerHTML='<p class="term">'+f[0]+'</p><div class="studyBox"><small>PARTES Y REFERENCIAS</small><p>'+f[1]+'</p><small>FUNCIÓN Y RELACIONES</small><p>'+f[2]+'</p></div>'+(detail.length?'<details><summary>Componentes internos · '+detail.length+'</summary>'+detail.map(([part,info])=>'<div class="itemPart"><b>'+part+'</b><p>'+info+'</p></div>').join('')+'</details>':'')+'<details><summary>Fuentes de la ficha · '+f[3].length+'</summary>'+f[3].map(sourceLink).join('')+'</details>';
+target.innerHTML='<p class="term">'+f[0]+'</p><div class="studyBox"><small>PARTES PRINCIPALES</small><p>'+f[1]+'</p><small>FUNCIÓN Y RELACIONES</small><p>'+f[2]+'</p></div>'+(detail.length?'<details><summary>Componentes internos · '+detail.length+'</summary>'+detail.map(([part,info])=>'<div class="itemPart"><b>'+part+'</b><p>'+info+'</p></div>').join('')+'</details>':'')+'<details><summary>Fuentes de la ficha · '+f[3].length+'</summary>'+f[3].map(sourceLink).join('')+'</details>';
 if(r.i>=100)$('meta').textContent+=' · Modelo orientativo';
 return}
 const term=norm(q.value.trim());let name=sys.value;
