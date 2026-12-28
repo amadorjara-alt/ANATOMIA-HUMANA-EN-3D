@@ -865,6 +865,7 @@ cv.onpointerup=e=>{if(!testing&&down&&Math.hypot(e.clientX-down.clientX,e.client
 cv.onpointerleave=()=>$('tip').hidden=true
 cv.onpointermove=e=>{if(e.buttons||testing||e.pointerType!=='mouse')return
 const r=hit(e),tip=$('tip');tip.hidden=!r
+if(r){tip.textContent=r.n;tip.style.left=Math.max(0,Math.min(cv.clientWidth-tip.offsetWidth,e.offsetX+12))+'px';tip.style.top=Math.max(0,e.offsetY-42)+'px'}}
 const fichaDe=r=>fichas[r.key]||fichas[r.i];
 function sourceLink(i){let [label,org,url]=lecturas[i];return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+(i+1)+' · '+label+' · '+org+'</a>'}
 $('refsAll').innerHTML=lecturas.map((_,i)=>sourceLink(i)).join('');
