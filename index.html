@@ -1,0 +1,192 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas • Anatomía humana</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081422;color:#eff7ff;font:15px system-ui}header,nav,article{padding:20px}header{border-bottom:1px solid #27394b;font-weight:700;font-size:19px}small,b{color:#64e2d0;letter-spacing:2px;font-size:11px}main{display:grid;grid-template-columns:230px 1fr 275px;height:calc(100dvh - 70px)}nav,article{overflow:auto}button,select{background:#14273a;color:inherit;border:1px solid #294158;border-radius:10px;padding:10px;cursor:pointer;font:inherit}button:hover,.on{background:#214355;border-color:#59cebf}nav button{display:block;width:100%;text-align:left;margin:6px 0}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:12px}section{position:relative;min-width:0;background:radial-gradient(#1b364b,transparent 72%)}canvas{position:absolute;touch-action:none}footer{position:absolute;bottom:6px;width:100%;text-align:center}p{color:#b6cad9;line-height:1.6}select{width:100%}hr{border:1px solid #213549;margin:22px 0}@media(max-width:820px){main{display:block}nav{display:flex;gap:5px;padding:5px}nav button{white-space:nowrap}section{height:62dvh}article{padding-top:10px}}
+</style>
+<header><b>ATLAS  /  3D</b>　 Anatomía humana</header>
+<main><nav></nav><section><canvas></canvas><footer><button id="minus">−</button> <button id="reset">Centrar</button> <button id="plus">+</button> <button id="spin">Girar</button></footer></section>
+<article><small>SISTEMA ACTIVO</small><h2></h2><p id="info"></p><select aria-label="Estructura"></select><p id="detail"></p><label><input type="checkbox" id="all"> Mostrar todos los sistemas</label><hr><label>Variante reproductiva<select id="variant"><option>Femenina</option><option>Masculina</option></select></label><p>Arrastra para girar. Usa la rueda para acercarte y toca una estructura para identificarla.</p><small>MODELO ESQUEMÁTICO</small><p>Selección educativa de estructuras. Formas y posiciones aproximadas.</p></article></main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),T=THREE,canvas=$('canvas'),scene=new T.Scene(),body=new T.Group(),camera=new T.PerspectiveCamera(32,1,.1,100),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true})
+scene.add(body,new T.HemisphereLight(0xffffff,0x73849c,1.7))
+const light=new T.DirectionalLight(0xfff5ef,2.3)
+light.position.set(4,8,6);scene.add(light)
+const systems=[
+['Óseo','ffe5b6','Sostiene el cuerpo y protege órganos internos.'],
+['Muscular','e46056','Produce movimiento y mantiene la postura.'],
+['Nervioso','ffce51','Coordina las respuestas a estímulos.'],
+['Cardiovascular','ff425e','Transporta sangre por todo el organismo.'],
+['Respiratorio','f998ac','Intercambia oxígeno y dióxido de carbono.'],
+['Digestivo','e79c55','Descompone alimentos y absorbe nutrientes.'],
+['Urinario','b783ff','Filtra la sangre y elimina desechos en la orina.'],
+['Endocrino','36dec7','Regula funciones mediante hormonas.'],
+['Linfático e inmunitario','82d875','Drena líquido de los tejidos y participa en las defensas.'],
+['Tegumentario','edb18e','Forma una barrera protectora y ayuda a regular la temperatura.'],
+['Reproductor','ec89de','Produce células sexuales y participa en la reproducción.']]
+let k,name,active=3,focus='',objects=[],notes={},angle=0,tilt=0,zoom=1,auto=false
+const sphere=new T.SphereGeometry(1,24,16)
+function part(id,n,d){k=id;name=n;notes[n]=d}
+function egg(x,y,z,a,b=a,c=a,color=systems[k][1]){
+ const m=new T.Mesh(sphere,new T.MeshStandardMaterial({color:'#'+color,roughness:.55}))
+ m.position.set(x,y,z);m.scale.set(a,b,c);m.userData={k,name};body.add(m);objects.push(m);return m
+}
+function rod(a,b,r,color){
+ const A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A)
+ const m=egg(...A.lerp(B,.5).toArray(),r,v.length()/2+r*.6,r,color)
+ m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize())
+}
+function path(r,...points){for(let j=1;j<points.length;j++)rod(points[j-1],points[j],r)}
+function build(){
+objects.forEach(m=>m.material.dispose());objects=[];body.clear()
+part(9,'Piel','Recubre el cuerpo y contiene receptores sensoriales.')
+egg(0,4.27,0,.59,.74,.58);egg(0,4,.39,.42,.46,.28);egg(0,3.42,0,.34,.5,.34)
+egg(0,2.3,0,1.27,1.13,.68);egg(0,1.14,0,.95,1.36,.6);egg(0,.12,0,1.04,.78,.67)
+part(0,'Cráneo','Protege el encéfalo.')
+egg(0,4.38,0,.52,.57,.5);egg(0,4,.22,.39,.36,.3)
+part(0,'Columna vertebral','Protege la médula espinal.')
+for(let j=0;j<25;j++)egg(0,.1+j*.143,-.33,.14,.082,.14)
+part(2,'Médula espinal','Conduce señales entre el encéfalo y el cuerpo.')
+rod([0,4,-.26],[0,.87,-.26],.09)
+part(4,'Tráquea y bronquios','Conducen aire hacia los pulmones.')
+rod([0,3.65,.13],[0,2.65,.13],.105)
+part(3,'Corazón','Bombea sangre hacia los pulmones y el resto del cuerpo.')
+egg(.15,2.09,.42,.34,.46,.29).rotation.z=.42
+part(3,'Aorta','Distribuye sangre desde el corazón hacia las arterias sistémicas.')
+path(.104,[.15,2.2,.36],[.15,2.65,.24],[.02,2.77,0],[.08,2.55,-.14],[.08,.45,-.14])
+part(5,'Esófago','Transporta el alimento al estómago.')
+path(.08,[0,3.78,0],[0,1.7,0],[.38,1.42,.12])
+part(5,'Hígado','Procesa nutrientes y produce bilis.')
+egg(-.34,1.55,.25,.59,.34,.34,'a84835')
+part(5,'Estómago','Mezcla los alimentos con jugos gástricos.')
+egg(.45,1.27,.23,.33,.45,.27).rotation.z=-.52
+part(5,'Intestino delgado','Absorbe la mayoría de los nutrientes.')
+for(let j=0;j<5;j++)rod([-.4,.25+j*.145,.28],[.4,.25+j*.145,.28],.092)
+part(5,'Intestino grueso','Absorbe agua y forma las heces.')
+path(.14,[-.62,.24,.22],[-.63,1.05,.22],[.64,1.05,.22],[.62,.2,.22],[0,.08,0],[0,-.3,-.2])
+part(6,'Vejiga','Almacena orina antes de su expulsión.')
+egg(0,.01,.31,.27,.25,.22)
+part(7,'Hipófisis','Libera hormonas que regulan otras glándulas.')
+egg(0,4.11,.08,.085)
+part(7,'Páncreas','Produce insulina y glucagón para regular la glucosa.')
+egg(.13,1.18,-.03,.48,.11,.12)
+part(8,'Bazo','Filtra sangre y participa en la respuesta inmunitaria.')
+egg(.8,1.55,-.16,.16,.28,.17)
+part(8,'Timo','Interviene en la maduración de los linfocitos T.')
+egg(0,2.74,.46,.16,.26,.09)
+
+const male=$('#variant').selectedIndex
+if(!male){part(10,'Útero','Puede alojar al embrión durante la gestación.');egg(0,.14,.03,.22,.28,.15);rod([0,0,.03],[0,-.38,.1],.095)}
+else{part(10,'Próstata','Aporta líquido al semen.');egg(0,-.21,.22,.15,.1,.13)}
+for(const s of [-1,1]){
+ const arm=[[1.22*s,2.91,0],[1.61*s,1.48,0],[1.85*s,.2,.13]],leg=[[.56*s,.04,0],[.61*s,-2.24,.08],[.64*s,-4.42,0]]
+ part(9,'Piel',notes.Piel)
+ for(const [line,r] of [[arm,.32],[leg,.49]]){
+ rod(line[0],line[1],r);rod(line[1],line[2],r*.78)
+ line.forEach((p,j)=>egg(...p,r*(1-j*.21)))
+ }
+ egg(s*1.89,-.12,.15,.2,.46,.13);egg(s*.64,-4.59,.22,.27,.2,.54)
+ part(0,'Pelvis','Transmite el peso del tronco a las piernas.')
+ egg(.46*s,.19,-.15,.44,.46,.24)
+ part(0,'Costillas','Rodean y protegen el corazón y los pulmones.')
+ for(let j=0;j<9;j++){
+ let y=2.96-j*.164,w=(.78+.25*Math.sin(j*.41))*s
+ path(.044,[0,y,-.33],[w*.72,y,-.41],[w,y-.08,0],[w*.72,y-.16,.42],[0,y-.19,.55])
+ }
+ part(0,'Clavícula','Conecta el esternón con la escápula.');rod([0,3,.4],arm[0],.07)
+ for(const [line,n,d] of [[arm,'Húmero','Une el hombro con el codo.'],[leg,'Fémur','Une la cadera con la rodilla.']]){
+ part(0,n,d);rod(line[0],line[1],.115);line.forEach(p=>egg(...p,.15))
+ part(0,line===arm?'Radio y cúbito':'Tibia y peroné',line===arm?'Forman el antebrazo.':'Forman la estructura ósea de la pierna.')
+ for(const dx of [-.074,.074])rod(...line.slice(1).map(([x,y,z])=>[x+dx,y,z]),.06)
+ for(let j=-2;j<=2;j++){const [x,y,z]=line[2];rod([x,y,z],line===arm?[x+j*.081,y-.69+.03*j*j,z]:[x+j*.09,y-.22,z+.65],.036)}
+ }
+ part(1,'Pectoral mayor','Acerca el brazo al tronco.')
+ egg(.56*s,2.61,.51,.59,.4,.19)
+ part(1,'Recto abdominal','Flexiona el tronco.')
+ for(let j=0;j<4;j++)egg(.25*s,1.98-j*.39,.54,.23,.21,.12)
+ part(1,'Deltoides','Participa en la elevación del brazo.');egg(...arm[0],.35,.42,.34)
+ part(1,'Bíceps braquial','Flexiona el codo.');rod([1.26*s,2.78,.15],[1.6*s,1.5,.14],.21)
+ part(1,'Músculos del antebrazo','Mueven la muñeca y los dedos.');rod(arm[1],arm[2],.21)
+ part(1,'Cuádriceps','Extiende la rodilla.');rod([.56*s,.03,.18],[.61*s,-2.2,.22],.38)
+ part(1,'Gastrocnemio','Ayuda a elevar el talón.');rod([.61*s,-2.27,-.13],[.64*s,-4.12,-.13],.29)
+ part(1,'Glúteo mayor','Extiende la cadera.');egg(.5*s,.01,-.39,.47,.51,.27)
+ part(2,'Cerebro','Integra información sensorial y dirige movimientos voluntarios.')
+ egg(.22*s,4.45,0,.28,.4,.44)
+ part(2,'Nervios periféricos','Comunican los tejidos con el sistema nervioso central.')
+ path(.04,[0,3.3,-.26],...arm);path(.052,[0,.9,-.26],...leg)
+ for(let j=0;j<9;j++)rod([0,3-j*.26,-.26],[.86*s,2.64-j*.26,.08],.023)
+ part(3,'Arterias y venas','Las arterias llevan sangre desde el corazón y las venas la devuelven.')
+ for(const dx of [-.075,.075])for(const line of [arm,leg,[[.22*s,3.51,.12],[.29*s,4.43,.15]]]){
+ let points=[[0,line===leg?.45:2.64,0],...line].map(([x,y,z])=>[x+dx,y,z+.1])
+ for(let j=1;j<points.length;j++)rod(points[j-1],points[j],.05,dx<0?'418eff':'ff425e')
+ }
+ part(4,'Tráquea y bronquios',notes['Tráquea y bronquios']);rod([0,2.65,.13],[.55*s,2.3,.1],.08)
+ part(4,'Pulmones','En sus alvéolos se intercambian gases con la sangre.')
+ egg(.59*s,2.32,0,.47,.79,.46).rotation.z=s*.17
+ part(6,'Riñones','Filtran la sangre y producen orina.');egg(.52*s,1.14,-.34,.23,.36,.19)
+ part(6,'Uréteres','Llevan la orina desde los riñones hasta la vejiga.')
+ path(.034,[.48*s,1.14,-.3],[.32*s,.8,-.2],[.14*s,.05,.28])
+ part(7,'Suprarrenales','Producen hormonas como el cortisol.');egg(.52*s,1.53,-.34,.14,.09,.11)
+ part(7,'Tiroides','Produce hormonas que regulan el metabolismo.');egg(.12*s,3.37,.26,.11,.19,.08)
+ part(8,'Vasos y ganglios linfáticos','Los vasos transportan linfa y los ganglios la filtran.')
+ path(.031,...arm.slice().reverse(),[.31*s,3.31,0],[.26*s,1.6,0],...leg)
+ for(const [x,y] of [[.33,3.4],[1.13,2.71],[.55,.15]])for(let j=0;j<4;j++)egg(s*(x+j%2*.11),y-.13*Math.floor(j/2),.1,.072)
+ if(male){part(10,'Testículos','Producen espermatozoides y testosterona.');egg(.13*s,-.56,.34,.115,.17,.12);part(10,'Conductos deferentes','Transportan espermatozoides.');path(.028,[.13*s,-.53,.34],[.35*s,.14,.15],[.09*s,-.2,.14])}
+ else{part(10,'Ovarios','Producen ovocitos y hormonas sexuales.');egg(.43*s,.22,.03,.12,.08,.08);part(10,'Trompas uterinas','Transportan el ovocito hacia el útero.');path(.04,[.13*s,.28,.03],[.37*s,.4,.03],[.49*s,.31,.03])}
+}}
+const menu=$('article select')
+systems.forEach(([n,c],j)=>{let b=document.createElement('button');b.innerHTML='<i style="background:#'+c+'"></i>'+n;b.onclick=()=>choose(j);$('nav').append(b)})
+function choose(j,n=''){
+ active=j;focus=n
+ $('h2').textContent=systems[j][0];$('#info').textContent=systems[j][2]
+ Array.from($('nav').children).forEach((b,i)=>b.classList.toggle('on',i===j))
+ menu.replaceChildren(new Option('Ver sistema completo',''))
+ for(const key of new Set(objects.filter(m=>m.userData.k===j).map(m=>m.userData.name)))menu.add(new Option(key,key))
+ menu.value=n;$('#detail').textContent=notes[n]||''
+ for(const m of objects){
+ const a=m.userData.k,selected=a===j,skin=a===9
+ m.visible=selected||skin||$('#all').checked
+ let opacity=selected?(!n||n===m.userData.name?1:.18):skin?.09:.36
+ Object.assign(m.material,{transparent:opacity<1,opacity,depthWrite:opacity===1})
+ }
+}
+menu.onchange=()=>choose(active,menu.value)
+$('#variant').onchange=()=>{build();choose(10)}
+$('#all').onchange=()=>choose(active,focus)
+build();choose(active)
+
+let start,prev
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);start=prev=e;auto=false}
+canvas.onpointermove=e=>{if(prev){angle+=(e.clientX-prev.clientX)*.012;tilt=T.MathUtils.clamp(tilt+(e.clientY-prev.clientY)*.009,-1.4,1.4);prev=e}}
+canvas.onpointercancel=()=>prev=null
+canvas.onpointerup=e=>{
+ prev=null
+ if(!start||Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)>5)return
+ const r=canvas.getBoundingClientRect(),ray=new T.Raycaster()
+ ray.setFromCamera({x:2*(e.clientX-r.left)/r.width-1,y:1-2*(e.clientY-r.top)/r.height},camera)
+ const hit=ray.intersectObjects(objects.filter(m=>m.userData.k===active),false)[0]
+ if(hit)choose(active,hit.object.userData.name)
+}
+function scale(f){zoom=T.MathUtils.clamp(zoom*f,.85,6)}
+canvas.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.001)) }
+$('#plus').onclick=()=>scale(1.3);$('#minus').onclick=()=>scale(1/1.3)
+$('#reset').onclick=()=>{angle=tilt=0;zoom=1;auto=false;choose(active)}
+$('#spin').onclick=()=>auto=!auto
+function resize(){
+ const w=canvas.parentElement.clientWidth,h=canvas.parentElement.clientHeight-52
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(w,h)
+ camera.aspect=w/h;camera.updateProjectionMatrix()
+}
+window.onresize=resize;resize()
+function draw(){
+ if(auto)angle+=.006
+ body.rotation.set(tilt,angle,0)
+ const target=new T.Vector3()
+ if(focus){
+ const group=objects.filter(m=>m.userData.k===active&&m.userData.name===focus)
+ group.forEach(m=>target.add(m.position));target.divideScalar(group.length).applyQuaternion(body.quaternion).multiplyScalar(Math.min(1,Math.max(0,zoom-1)))
+ }
+ camera.position.copy(target);camera.position.z+=Math.max(19,9/camera.aspect)/zoom
+ renderer.render(scene,camera);requestAnimationFrame(draw)
+}
+draw()
+</script></html>
