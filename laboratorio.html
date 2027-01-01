@@ -6,7 +6,7 @@
 .other{padding:18px 22px;border-top:1px solid #284251;background:#0b1e2b;max-width:1480px;margin:auto}#guides{display:grid;grid-template-columns:1fr 1fr;column-gap:25px}#guides p{margin:9px 0}#guides b{display:block;color:#85d3bd}#guides a{font-size:13px}@media(max-width:650px){#guides{display:block}}#pins button{box-shadow:0 2px 7px #02121c66}#home{font-size:14px;text-decoration:none;font-weight:600}#home:hover{text-decoration:underline}#pins button[aria-pressed=true]{color:#112c30;background:#97f4da}#cv{outline-offset:-3px}#labels button{transition:background .15s}#labels{overflow:auto;max-height:25vh}.stage{max-height:100dvh;overflow:auto;scrollbar-width:thin}#labels button i{vertical-align:baseline}
 @media(max-width:800px){.stage{max-height:none;overflow:visible}#labels{max-height:155px}#home{font-size:12px}}@media(min-width:801px) and (max-height:800px){canvas{height:46vh;min-height:280px}}
 </style></head><body>
-<header><small class="kicker">ATLAS 3D</small><strong>Laboratorio de anatomía</strong><a id="home" href="./">← Volver al atlas</a></header>
+<header><small class="kicker">ATLAS 3D</small><strong>Laboratorio de anatomía</strong><a href="./">Aula</a><a id="home" href="./">← Volver al atlas</a></header>
 <nav id="tabs" aria-label="Temas"></nav>
 <main><div class="stage"><div class="viewport"><canvas id="cv" aria-label="Modelo anatómico interactivo. Usa las flechas para girar." tabindex="0"></canvas><div id="pins"></div></div>
 <div class="tools"><button id="minus" title="Alejar" aria-label="Alejar">−</button><button id="plus" title="Acercar" aria-label="Acercar">+</button><button id="reset">Centrar</button><button id="marks" aria-pressed="true">Señales</button><button id="colors" aria-pressed="false">Colores</button><button id="solo" aria-pressed="false">Aislar</button></div>
@@ -393,7 +393,7 @@ function signal(anchors){
  host.innerHTML=svg+'</svg>';for(let [s,i,y] of elements){let label=lessons[index][5][i][0];let b=btn(host,label,()=>pick(i));b.style.top=y+'px';b.style[s?'right':'left']='6px';b.title=label;b.setAttribute('aria-pressed',i===part)}
 }
 
-const query=new URLSearchParams(location.search),sex=query.get('modelo')==='female'?'female':'male',atlas='./?modelo='+sex+'&sistema=';
+const query=new URLSearchParams(location.search),sex=query.get('modelo')==='female'?'female':'male',atlas='./atlas.html?modelo='+sex+'&sistema=';
 function activate(el,yes){el.setAttribute('aria-pressed',String(yes))}
 function detail(title,p,open=false){return '<details'+(open?' open':'')+'><summary>'+title+'</summary><p>'+p+'</p></details>'}
 function pick(n,follow=true){
