@@ -169,6 +169,34 @@ walk(3,'Contacto y movimiento en la rodilla',[
  ['sinovial',4,'Observa el tejido que delimita la articulación.']
 ])
 
+walk(100,'Entrada sensitiva y salida motora',[
+ ['raices',2,'Identifica la vía de entrada de información sensitiva.'],
+ ['raices',3,'¿Dónde se encuentran los cuerpos de las neuronas sensitivas?'],
+ ['raices',4,'Compara la vía de salida de las órdenes motoras.'],
+ ['raices',5,'Localiza el tramo corto donde se mezclan ambos tipos de fibras.'],
+ ['raices',6,'¿Qué territorios alcanza el ramo posterior?'],
+ ['raices',7,'Compara el ramo anterior con la raíz anterior. ¿Cuál lleva fibras de ambos tipos?']
+])
+walk(101,'De C5–T1 a los nervios terminales',[
+ ['braquial',1,'Cuenta los cinco aportes de arriba abajo.'],
+ ['braquial',2,'¿Qué dos niveles se unen en el tronco superior?'],
+ ['braquial',5,'Sigue las divisiones anteriores de los troncos superior y medio.'],
+ ['braquial',7,'Identifica el fascículo que recibe ambas divisiones.'],
+ ['braquial',9,'Localiza el fascículo que continúa la división anterior del tronco inferior.'],
+ ['braquial',11,'Observa cómo se reúnen las dos raíces del mediano.'],
+ ['braquial',6,'Gira el modelo para ver las tres divisiones posteriores.'],
+ ['braquial',8,'Localiza su punto de convergencia y busca los dos nervios que salen hacia la derecha.'],
+ ['braquial',14,'¿Qué nervio se relaciona con la extensión del codo?']
+])
+walk(102,'Conexión entre plexos y origen del ciático',[
+ ['lumbosacro',1,'Identifica las aportaciones lumbares representadas en el modelo.'],
+ ['lumbosacro',2,'Relaciona el nervio femoral con la extensión de la rodilla.'],
+ ['lumbosacro',3,'Compara la distribución medial del obturador.'],
+ ['lumbosacro',4,'Sigue la conexión de L4 con L5 hacia el plexo sacro.'],
+ ['lumbosacro',6,'¿Qué aportes sacros recibe el ciático?'],
+ ['lumbosacro',7,'Identifica el componente que participa en la flexión plantar.'],
+ ['lumbosacro',8,'¿Qué nervio se divide cerca del cuello del peroné?']
+])
 const sequences={
  osteona:['Organización del hueso compacto',[1,2,3,4]],
  cartilago:['Matriz y células del cartílago',[1,2,3]],

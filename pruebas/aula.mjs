@@ -38,9 +38,9 @@ try{
    return (req.startsWith(url)||online&&allowed.some(s=>req.startsWith(s)))?route.continue():route.abort()
  })
  page.on('response',r=>{if(online&&r.url().endsWith('.glb'))console.log(r.status(),r.url())})
- async function capture(name){
+ async function capture(name,selector){
    if(!process.env.SNAPSHOTS)return
-   const jpg=await page.screenshot({type:'jpeg',quality:69})
+   const jpg=await (selector?page.locator(selector):page).screenshot({type:'jpeg',quality:69})
    const text=jpg.toString('base64')
    for(let j=0;j<text.length;j+=5000)console.log('IMG_'+name+' '+text.slice(j,j+5000))
  }
@@ -57,6 +57,19 @@ try{
    await page.fill('#search',term);await page.press('#search','Enter');await ready()
    assert.match(await page.locator('#explain').innerText(),title)
  }
+ await page.click('#model')
+ assert.equal(await page.locator('#partlist button[aria-pressed=true]').count(),1)
+ await page.click('#all')
+ const rect=await page.locator('#model').boundingBox()
+ await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2)
+ await page.mouse.down()
+ await page.mouse.move(rect.x+rect.width*.65,rect.y+rect.height*.61,{steps:5})
+ await page.mouse.up()
+ assert.equal(await page.locator('#partlist button[aria-pressed=true]').count(),0)
+ await page.click('#home')
+ await page.click('#expand')
+ assert.equal(await page.locator('#expand').getAttribute('aria-pressed'),'true')
+ await page.keyboard.press('Escape')
  await page.locator('#pins .pin:visible').first().click()
  assert.equal(await page.locator('#partlist button[aria-pressed=true]').count(),1)
  await page.click('#all')
@@ -108,6 +121,41 @@ try{
  await page.click('#tour .begin')
  assert(await page.locator('#notes').isVisible())
  console.log('Recorrido por tres escalas, enlace directo y regreso verificados')
+ await page.emulateMedia({reducedMotion:'reduce'})
+ for(const [name,hash] of Object.entries({lobulillo:'higado/lobulillo',bilis:'higado/lobulillo',hormonas:'pancreas/islote',acinos:'pancreas/acinos',axones:'cerebro/neurona',filtrado:'rinon/nefrona'})){
+   await page.goto(url+'?demo='+name+'#'+hash);await ready()
+   const action=page.locator('#flow button').nth(name==='bilis'?1:0)
+   await action.click()
+   assert.equal(await action.getAttribute('aria-pressed'),'true')
+   const anim=page.locator('#flow button').last()
+   assert.equal(await anim.textContent(),'Animar')
+   if(['lobulillo','bilis','filtrado'].includes(name))await capture(name,'.canvas-area')
+   await anim.click();await page.waitForTimeout(300)
+   assert.equal(await anim.textContent(),'Pausar')
+   await anim.click();await action.click()
+   assert.equal(await action.getAttribute('aria-pressed'),'false')
+ }
+ await page.emulateMedia({reducedMotion:'no-preference'})
+ console.log('Flujos, pausa y movimiento reducido verificados')
+ if(process.env.SNAPSHOTS)for(const [name,hash] of Object.entries({braquial:'plexo-braquial',lumbar:'plexo-lumbosacro',espinal:'nervios-espinales',limbico:'cerebro/limbico',cerebro:'cerebro/giros',pancreas:'pancreas/regiones',pulmon:'pulmones',segmentos:'higado/segmentos',corazon:'corazon'})){
+   await page.goto(url+'?ver='+name+'#'+hash);await ready()
+   await capture(name,'.canvas-area')
+ }
+ const textPage=await browser.newPage()
+ await textPage.addInitScript(()=>{
+   const get=HTMLCanvasElement.prototype.getContext
+   HTMLCanvasElement.prototype.getContext=function(k,...args){
+     return k.startsWith('webgl')?null:get.call(this,k,...args)
+   }
+ })
+ await textPage.goto(url+'#pancreas/islote')
+ await textPage.locator('#failure:visible').waitFor()
+ await textPage.locator('#partlist button').first().click()
+ assert.match(await textPage.locator('#explain').innerText(),/insulina/i)
+ await textPage.click('[data-tab="quiz"]')
+ assert(await textPage.locator('.answer').first().isVisible())
+ await textPage.close()
+ console.log('Consulta de fichas y repaso sin WebGL verificados')
  for(const width of [320,375,412,768,1024,1440]){
    await page.setViewportSize({width,height:840})
    for(const item of ['higado','pancreas/islote','cerebro/lobulos']){

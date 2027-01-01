@@ -4,6 +4,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {esquema} from './esquemas.js'
+import {stream} from './flujo.js'
 
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const library=new Map()
@@ -103,11 +104,16 @@ export function viewer(onPick){
  }
  orbit.enablePan=false
  let current,token=0,focus=-1,isolated=false,tags=true,cut=0,photos=[],angle,requested=0,dist=6,down,hover=-1,testing=false
+ const flow=stream(scene,gl,camera,()=>{
+   if(focus>=0)onPick(-1)
+   cut=0;isolated=false;repaint();frame(true)
+ })
  function render(){
    if(requested)return
    requested=requestAnimationFrame(()=>{requested=0;gl.render(scene,camera);labels()})
  }
  function clear(){
+   flow.clear()
    for(const m of group.children){m.userData.pick.dispose();m.material.dispose();m.geometry.dispose()}
    group.clear();photos=[];pins.replaceChildren();lines.replaceChildren()
  }
@@ -119,6 +125,7 @@ export function viewer(onPick){
    const data=batch(items),box=new T.Box3()
    for(const {g} of data){g.computeBoundingBox();box.union(g.boundingBox)}
    const center=box.getCenter(vec()),scale=3.4/Math.max(...box.getSize(vec()).toArray())
+   flow.setup(current.key,items,center,scale)
    for(const {g,i} of data){
      g.translate(-center.x,-center.y,-center.z).scale(scale,scale,scale)
      const material=new T.MeshStandardMaterial({color:current.parts[i].color,vertexColors:true,side:T.DoubleSide,roughness:.52,metalness:0})
@@ -178,6 +185,7 @@ export function viewer(onPick){
    $('isolate').setAttribute('aria-pressed',isolated)
    $('tags').setAttribute('aria-pressed',tags&&!testing)
    $('tags').disabled=testing
+   for(const b of $('flow').children)b.disabled=testing
    $('slice').value=cut
    cv.title=''
    render()
@@ -196,10 +204,12 @@ export function viewer(onPick){
      m.material=m.userData.pick
      areas.set(i,{x:0,y:0,pts:[],pic})
    }
+   flow.group.visible=false
    gl.setRenderTarget(mask)
    gl.render(scene,camera)
    gl.readRenderTargetPixels(mask,0,0,mapW,mapH,pixels)
    gl.setRenderTarget(null)
+   flow.group.visible=true
    for(const {m,material,i} of photos){
      m.material=material
      m.visible=(!isolated||focus<0||focus===i)&&(!current.shell?.includes(i)||focus===i||!!current.showShell)
@@ -277,10 +287,10 @@ export function viewer(onPick){
  }
  orbit.addEventListener('change',render)
  $('plus').onclick=()=>zoom(.79);$('minus').onclick=()=>zoom(1.27)
- $('home').onclick=()=>{isolated=false;cut=0;repaint();frame(true)}
+ $('home').onclick=()=>{flow.stop();isolated=false;cut=0;repaint();frame(true)}
  $('tags').onclick=()=>{tags=!tags;repaint();frame()}
  $('isolate').onclick=()=>{isolated=!isolated;cut=0;repaint();frame()}
- $('slice').oninput=e=>{cut=+e.target.value;repaint()}
+ $('slice').oninput=e=>{flow.stop();cut=+e.target.value;repaint()}
  cv.onkeydown=e=>{
    if(e.key==='+'||e.key==='-')zoom(e.key==='+'?.8:1.25)
    if(e.key.startsWith('Arrow')){
@@ -291,7 +301,7 @@ export function viewer(onPick){
    }
  }
  return {
-   select(i,exam=false){focus=i;testing=exam;cut=0;const prior=isolated;isolated=false;hover=-1;repaint();if(prior)frame()},
+   select(i,exam=false){flow.stop();focus=i;testing=exam;cut=0;const prior=isolated;isolated=false;hover=-1;repaint();if(prior)frame()},
    available(){return photos.map(x=>x.i)},
    async show(v,part){
      const seq=++token;current=v;focus=part;isolated=testing=false;hover=-1;cut=0

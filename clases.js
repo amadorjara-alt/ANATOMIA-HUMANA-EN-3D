@@ -8,6 +8,9 @@ export const library={}
 export const alias={32:'cerebro encéfalo cerebrum telencéfalo cerebro lóbulo de reil isla de reil sistema límbico',45:'hepar cápsula de gibson glisson lobulillo hepático hígado',49:'páncreas pancreático islotes de langerhans hormonas azúcar glucosa',46:'pulmón pulmones',42:'riñones renal nefrón',103:'glandula tiroides'}
 export const labs={32:['limbico','neurona'],28:['neurona'],29:['neurona'],36:['neurona'],33:['neurona'],41:['corazon'],42:['nefrona'],46:['alveolos'],35:['alveolos'],93:['alveolos'],55:['inmune'],57:['inmune'],105:['linfa','inmune']}
 export const extras={
+  100:[['Médula y raíces espinales','https://www.ncbi.nlm.nih.gov/books/NBK559056/']],
+  101:[['Plexos periféricos','https://www.ncbi.nlm.nih.gov/books/NBK554335/'],['Nervios del miembro superior','https://www.ncbi.nlm.nih.gov/books/NBK526056/']],
+  102:[['Plexo lumbar','https://www.ncbi.nlm.nih.gov/books/NBK557616/'],['Tronco lumbosacro','https://www.ncbi.nlm.nih.gov/books/NBK539878/'],['Nervio ciático','https://www.ncbi.nlm.nih.gov/books/NBK482431/']],
   32:[['Corteza e ínsula','https://www.ncbi.nlm.nih.gov/books/NBK575742/'],['Sistema límbico','https://www.ncbi.nlm.nih.gov/books/NBK11060/'],['Interocepción','https://pmc.ncbi.nlm.nih.gov/articles/PMC5538352/']],
   45:[['Células del hígado','https://pmc.ncbi.nlm.nih.gov/articles/PMC3901148/'],['Anatomía biliar','https://pmc.ncbi.nlm.nih.gov/articles/PMC8354732/'],['Cápsula y ligamentos','https://pmc.ncbi.nlm.nih.gov/articles/PMC8005346/']],
   49:[['Fisiología pancreática','https://www.ncbi.nlm.nih.gov/books/NBK459261/'],['Células endocrinas','https://www.ncbi.nlm.nih.gov/books/NBK279025/']]
@@ -327,6 +330,41 @@ const muscle={
  25:/deltoid|teres major|teres minor|supraspinatus|infraspinatus|subscapularis/,26:/part of .*trapezius|levator scapulae/,27:/biceps brachii|triceps brachii|coracobrachialis| brachialis$/
 }
 for(const [k,re] of Object.entries(muscle))relation(+k,'mus',re,'Músculos',fichas[k][1])
+tissue(100,'raices','Raíces y ramos','Una mitad del segmento medular en vista oblicua. Compara las dos raíces antes de la unión con los ramos que salen del nervio mixto.',[
+ ['Médula espinal','Porción del sistema nervioso central. Las raicillas se distribuyen a ambos lados de la médula. En el esquema se muestra un solo lado.',null,'#cb9061','Médula'],
+ ['Raíz posterior','Conduce información sensitiva hacia la médula. Las neuronas aferentes tienen su soma en el ganglio espinal.',null,'#417bcd','Raíz dorsal'],
+ ['Ganglio espinal','Engrosamiento de la raíz posterior. Contiene cuerpos de neuronas sensitivas seudounipolares.',null,'#1e9690','Ganglio'],
+ ['Raíz anterior','Conduce fibras eferentes desde la médula. Incluye fibras motoras somáticas y, en ciertos niveles, autónomas preganglionares.',null,'#df5d61','Raíz ventral'],
+ ['Nervio espinal mixto','Tramo corto donde se reúnen las fibras sensitivas y motoras. Después se divide en ramos.',null,'#855ac4','Nervio mixto'],
+ ['Ramo posterior','Contiene fibras de ambos tipos y se distribuye por músculos profundos y piel de la espalda.',null,'#b79a29','Ramo dorsal'],
+ ['Ramo anterior','Ramo mixto que alcanza la pared anterolateral del tronco y los miembros. Muchos ramos anteriores se combinan en plexos.',null,'#bb5283','Ramo ventral']
+],{angle:[.06,.17,1]})
+tissue(101,'braquial','Plexo braquial','Esquema de las conexiones principales. Desde la izquierda, sigue los ramos anteriores C5 a T1, los tres troncos y sus divisiones. Gira para separar los planos anterior y posterior.',[
+ ['Ramos anteriores C5–T1','De arriba abajo aparecen C5, C6, C7, C8 y T1. Son los cinco aportes habituales al plexo.',null,'#367fc7','C5–T1'],
+ ['Tronco superior','Se forma al unirse los ramos anteriores de C5 y C6.',null,'#bb5b77','Superior'],
+ ['Tronco medio','Continuación del ramo anterior de C7.',null,'#de9230','Medio'],
+ ['Tronco inferior','Se forma habitualmente con C8 y T1.',null,'#23988b','Inferior'],
+ ['Divisiones anteriores','Cada tronco aporta una. Las dos superiores se reúnen en el fascículo lateral. La inferior continúa como fascículo medial.',null,'#d37555','Div. anteriores'],
+ ['Divisiones posteriores','Las tres divisiones posteriores convergen para formar el fascículo posterior.',null,'#7c6ec8','Div. posteriores'],
+ ['Fascículo lateral','Se sitúa lateral a la segunda porción de la arteria axilar. Origina el musculocutáneo y la raíz lateral del mediano.',null,'#a94b50','F. lateral'],
+ ['Fascículo posterior','Detrás de la segunda porción de la arteria axilar. Origina los nervios axilar y radial, entre otros.',null,'#395896','F. posterior'],
+ ['Fascículo medial','Continúa la división anterior del tronco inferior. Aporta el nervio ulnar y la raíz medial del mediano.',null,'#289662','F. medial'],
+ ['Nervio musculocutáneo','Inerva el compartimento anterior del brazo y participa en la flexión del codo. Su continuación sensitiva llega a la cara lateral del antebrazo.',null,'#be5260','Musculocutáneo'],
+ ['Nervio mediano','Recibe una raíz del fascículo lateral y otra del medial. Inerva gran parte de los flexores del antebrazo y participa en la oposición del pulgar.',null,'#ca8420','Mediano'],
+ ['Nervio ulnar o cubital','Procede del fascículo medial. Inerva la mayoría de los músculos intrínsecos de la mano, incluidos los interóseos.',null,'#098378','Ulnar'],
+ ['Nervio axilar','Se dirige hacia el cuello quirúrgico del húmero. Inerva el deltoides y el redondo menor.',null,'#a155a3','Axilar'],
+ ['Nervio radial','Sale del fascículo posterior. Inerva la musculatura extensora del brazo y del antebrazo.',null,'#4a96b7','Radial']
+],{angle:[.04,.19,1]})
+tissue(102,'lumbosacro','Plexo lumbosacro','Diagrama de conexiones seleccionadas. Se representan de arriba abajo los ramos L2 a S3 que contribuyen al femoral, al obturador y al ciático. La distancia entre piezas no está a escala.',[
+ ['Ramos anteriores L2–L4','Los tres ramos superiores de este esquema contribuyen al origen de los nervios femoral y obturador.',null,'#4080bc','L2–L4'],
+ ['Nervio femoral','Recibe divisiones posteriores de L2 a L4. Inerva el cuádriceps, principal extensor de la rodilla.',null,'#c25461','Femoral'],
+ ['Nervio obturador','Se forma de las divisiones anteriores de L2 a L4. Atraviesa el conducto obturador y llega al compartimento medial del muslo.',null,'#229887','Obturador'],
+ ['Tronco lumbosacro','Parte de L4 se une a L5 y desciende hacia el plexo sacro. Conecta así los dos territorios.',null,'#9372bc','Tronco L4–L5'],
+ ['Ramos anteriores S1–S3','Estos ramos contribuyen con el tronco lumbosacro a formar el ciático. El plexo sacro también contiene otras ramas omitidas en el esquema.',null,'#ae7551','S1–S3'],
+ ['Nervio ciático','Reúne fibras L4–S3 y desciende por la cara posterior del muslo. Sus componentes tibial y fibular común pueden separarse a distintas alturas.',null,'#d2942a','Ciático'],
+ ['Nervio tibial','Componente del ciático que participa en la flexión plantar e inerva la musculatura de la planta del pie.',null,'#387ba2','Tibial'],
+ ['Nervio fibular común','También llamado peroneo común. Rodea el cuello del peroné y se divide en fibular superficial y profundo. Este último inerva los dorsiflexores del pie.',null,'#b55291','Fibular común']
+],{angle:[.05,.15,1]})
 tissue([28,100,101,102],'nervio','Nervio periférico','Desde el conjunto del nervio hasta una fibra mielinizada.',[
  ['Epineuro','Envoltura externa de tejido conjuntivo que aloja vasos.'],
  ['Fascículos','Haces de fibras rodeados por perineuro, que participa en la barrera hematonerviosa.'],

@@ -87,7 +87,7 @@ function options(){
 function labLink(){
  const row=rowFor(id),sex=row?.sex||'male'
  const target=isLib()?'Cuerpo 3D':sys
- const piece=isLib()||[47,93].includes(id)||(!row&&id!=='costal_cartilages')?'':'&pieza='+encodeURIComponent(row?.key||id)
+ const piece=isLib()?'':'&pieza='+encodeURIComponent([47,93].includes(id)?id:(row?.key||id))
  return './atlas.html?modelo='+sex+'&sistema='+encodeURIComponent(target)+piece
 }
 function go(s,n=idsFor(s)[0],k=0,sel=-1,push=true){

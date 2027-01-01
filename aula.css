@@ -143,3 +143,14 @@ body.wide{overflow:hidden}body.wide #expand{background:var(--teal);color:white}
 .tour-nav .primary{margin:0}
 .tour-card{padding-left:13px;border-left:3px solid var(--ink)}
 .tour-card p+p{margin-top:12px}
+
+#flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:5px 6px 0;color:var(--teal)}
+#flow button{font-weight:630;font-size:13px;padding:7px 10px;border:1px solid #b8d4d1;background:#fff}
+#flow button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+#flow button:focus-visible{outline-offset:1px}
+body.wide #hint{font-size:14px;font-weight:550}
+@media(max-width:760px){
+ .canvas-area:has(#flow:not([hidden])){height:clamp(300px,43dvh,512px)}
+ .wide .canvas-area:has(#flow:not([hidden])){height:auto}
+ #flow button{padding:7px;font-size:12px}
+}
