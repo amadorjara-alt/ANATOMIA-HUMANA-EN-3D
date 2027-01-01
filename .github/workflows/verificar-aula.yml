@@ -1,0 +1,20 @@
+name: Prueba del aula en Chromium
+on:
+  push:
+    branches:
+      - comprobar-aula-3d
+permissions:
+  contents: read
+jobs:
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-save --package-lock=false playwright@1.53.2
+      - run: CHROME_BIN="$(command -v google-chrome)" node --experimental-default-type=module pruebas/aula.mjs
