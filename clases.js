@@ -35,7 +35,7 @@ function add(id,key,title,guide,rows,source='',opts={}){
 function collection(system,group,rows,key){
  const parts=rows.map((p,i)=>{
    const c=anatomia.concepts[p.c],side=p.sd==='I'?' · Izq.':p.sd==='D'?' · Der.':''
-   const name=c.n.replace(/^(Circunvolución|Giro) /,'Giro ')
+   const name=c.n.replace(/^(Circunvolución|Giro) /,'Giro ').replace(/^(Giro (?:frontal|temporal)) media/,'$1 medio').replace('Giro corta accesoria','Giro corto accesorio')
    return {name:name+side,short:name.split(' (')[0]+side,location:c.d,role:c.f.map(pair=>pair.join(' · ')).join(' · '),color:colors[i%colors.length],en:p.en,bp:p.id}
  })
  return {key,title:group,guide:system.d,source:'bp/'+system.k,parts,ids:new Map(rows.map((p,i)=>[p.id,i])),group,system:system.n}
@@ -62,7 +62,7 @@ function tissue(ids,key,title,guide,rows,opts={}){
 }
 
 const left={angle:[-1,.14,-.25]}
-add(32,'lobulos','Lóbulos','Gira hasta el polo posterior. El surco central separa frontal y parietal. Selecciona la ínsula para verla detrás de las cubiertas del surco lateral.',[
+add(32,'lobulos','Lóbulos','El surco central separa los lóbulos frontal y parietal. La ínsula se ve parcialmente expuesta porque esta reconstrucción omite parte de los opérculos. Elígela en la lista para estudiarla.',[
  ['Lóbulo frontal',/frontal gyrus|precentral gyrus|orbital gyri/,'Delante del surco central y encima del surco lateral. El giro precentral marca el límite posterior.','La corteza motora primaria dirige movimientos voluntarios. Las regiones prefrontales intervienen en planificación e inhibición de respuestas. En el hemisferio dominante, parte del giro frontal inferior participa en el lenguaje.',null,'Frontal'],
  ['Lóbulo parietal',/parietal lobule|postcentral gyrus|supramarginal|angular gyrus/,'Detrás del surco central. El giro poscentral recibe señales somáticas del lado opuesto.','Integra tacto, propiocepción y visión para orientar la atención y guiar acciones. El parietal posterior ayuda a situar objetos en el espacio.',null,'Parietal'],
  ['Lóbulo temporal',/temporal gyrus|fusiform gyrus/,'Inferior a la cisura de Silvio. Los giros transversos de Heschl se encuentran en su cara superior.','Participa en audición y reconocimiento de objetos. Redes del hemisferio dominante contribuyen a comprender el lenguaje y las regiones mediales a formar recuerdos. El giro fusiforme se extiende hacia el occipital.',null,'Temporal'],
@@ -166,6 +166,25 @@ add(41,'valvulas','Válvulas','Distingue las válvulas auriculoventriculares de 
  ['Músculos papilares',/papillary_muscle/,'Proyecciones musculares de la pared ventricular.','Tensan las cuerdas tendinosas de las válvulas auriculoventriculares durante la sístole.']
 ],'Heart',{angle:[.25,1,.4]})
 relation([41,91],'car',/coronary|cardiac vein|wall of heart|posterior veins of left ventricle/,'Coronarias','Sigue las coronarias derecha e izquierda. Identifica el surco interventricular anterior y gira el corazón para localizar el seno coronario.')
+// Primero se presenta la región del tema. El árbol completo permite situarla después.
+const regions=[
+ [83,/aorta|brachiocephalic artery|common carotid|subclavian artery|celiac|common iliac/,'Aorta y ramas','Sigue la aorta ascendente, el arco y la aorta descendente. Busca las dos ilíacas comunes en su bifurcación.'],
+ [84,/descending aorta|gastric|hepatic|splenic|mesenteric|celiac|renal artery/,'Abdomen','Distingue las ramas impares que llegan al tubo digestivo de las dos arterias renales.'],
+ [85,/aorta|trunk of right coronary|stem of left coronary|pulmonary artery|brachiocephalic artery|common carotid|subclavian artery/,'Tórax','Compara la salida de las coronarias con el origen de las ramas del arco aórtico. La aorta descendente se prolonga hasta el abdomen.'],
+ [86,/common carotid|brachiocephalic artery|arch of aorta/,'Origen carotídeo','Compara los orígenes de las carótidas comunes. Elige «Vasos de la región» para ver el conjunto vascular de la cabeza.'],
+ [87,/subclavian artery|brachiocephalic artery|arch of aorta/,'Origen subclavio','Busca la subclavia en cada lado. Al cruzar el borde lateral de la primera costilla pasa a llamarse axilar. Aquí se ve solo el trayecto proximal.'],
+ [88,/descending aorta|common iliac artery|external iliac artery/,'Origen ilíaco','Sigue la ilíaca externa hacia el ligamento inguinal. Más allá de ese límite se denomina femoral. Aquí se ve el trayecto proximal.'],
+ [89,/descending aorta|iliac artery/,'Pelvis','La ilíaca común se divide en una rama interna y otra externa. Compara los destinos de ambas.'],
+ [90,/common carotid|brachiocephalic artery|arch of aorta/,'Carótidas comunes','La derecha nace habitualmente del tronco braquiocefálico. La izquierda suele partir del arco aórtico.'],
+ [92,/inferior vena cava|renal vein|iliac vein/,'Cava inferior','Sigue el retorno desde las dos ilíacas comunes y localiza las desembocaduras renales.'],
+ [94,/superior vena cava|brachiocephalic vein|jugular|subclavian vein/,'Cava superior','Identifica la unión de las venas braquiocefálicas y remonta cada una hacia la subclavia y la yugular interna.'],
+ [95,/renal vein|splenic vein|mesenteric vein|inferior vena cava|common iliac vein/,'Abdomen','Compara el drenaje hacia la cava con el retorno portal. La esplénica y la mesentérica superior se unen para formar la porta, ausente en este conjunto.'],
+ [96,/superior vena cava|coronary sinus|brachiocephalic vein|pulmonary vein|cardiac vein/,'Tórax','Compara los afluentes de la cava superior con el drenaje venoso del miocardio y el retorno de los pulmones.'],
+ [97,/subclavian vein|brachiocephalic vein|superior vena cava/,'Retorno subclavio','Identifica las subclavias y las venas braquiocefálicas. Esta selección muestra solo el retorno proximal.'],
+ [98,/external iliac vein|common iliac vein|inferior vena cava/,'Retorno ilíaco','El retorno profundo del miembro continúa hacia la vena ilíaca externa. Aquí se representa el tramo proximal.'],
+ [99,/iliac vein|inferior vena cava/,'Pelvis','Sigue el retorno por la ilíaca interna hasta su unión con la externa. La ilíaca común recibe sangre de ambas.']
+]
+for(const [id,re,title,guide] of regions)relation(id,'car',re,title,guide)
 relation([83,84,85,86,87,88,89,90],'car',/aorta|artery|arteries/i,'Árbol arterial','Sigue las principales ramas del arco y de la aorta abdominal. Esta selección de arterias proximales se complementa con las ramas de los miembros en el atlas corporal.')
 relation([92,94,95,96,97,98,99],'car',/vena cava|vein|coronary sinus/,'Retorno venoso','Compara las tributarias de ambas venas cavas con las venas que drenan al corazón y las que contribuyen al sistema porta.')
 relation(93,'car',/pulmonary|wall of heart/,'Circuito pulmonar','El ventrículo derecho impulsa sangre hacia los pulmones por el tronco pulmonar. Las venas pulmonares devuelven la sangre a la aurícula izquierda.')
@@ -198,7 +217,7 @@ macro(35,'v1.4/models/3d-vh-m-main-bronchus.glb',[
  ['Cartílago bronquial',/cartilage/,'Sostiene la pared y limita el colapso de la vía aérea.']
 ])
 macro(44,'v1.4/models/3d-vh-m-larynx.glb',[
- ['Tiroides',/thyroid/,'Cartílago en escudo que protege la glotis. La glándula tiroides es una estructura distinta.'],
+ ['Cartílago tiroides',/thyroid/,'Cartílago en escudo que protege la glotis. La glándula tiroides es una estructura distinta.'],
  ['Cricoides',/cricoid/,'Anillo completo bajo el cartílago tiroides, encima de la tráquea.'],
  ['Epiglotis',/epiglo/,'Lámina elástica que participa en la protección de la vía aérea al tragar.'],
  ['Aritenoides',/arytenoid/,'Cartílagos móviles que modifican la posición de los pliegues vocales.'],
@@ -459,5 +478,11 @@ for(const id of [30,34,48,50,51,53,58,63]){
  const row=db.find(x=>x.i===id)
  views[id].unshift({key:'organo',title:'Vista general',source:'body',body:row,guide:row.d,
    parts:[{name:names[id],color:row.color,location:fichas[id][1],role:fichas[id][2]}]})
+}
+for(const id of [86,87,88,97,98]){
+ const rows=db.filter(r=>r.i===id)
+ views[id].unshift({key:'region',title:'Vasos de la región',source:'body',body:rows[0],
+   guide:'El modelo agrupa los vasos de cada lado en una malla. Cambia a la próxima vista para identificar los vasos proximales por separado.',
+   parts:rows.map((r,i)=>({name:r.n,node:r.key,color:colors[i],location:r.d,role:fichas[id][2]}))})
 }
 export function catalogViews(id){return views[id]||[]}

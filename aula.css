@@ -130,3 +130,16 @@ body.wide{overflow:hidden}body.wide #expand{background:var(--teal);color:white}
  .choice .ordinal{margin-left:0}
  .pin{font-size:11px;padding:4px 6px}
 }
+
+.begin{color:var(--teal);font-size:14px;font-weight:650;margin-top:6px;padding:6px 0}
+.tour-start{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:12px 14px;margin:8px 0;border:1px solid #bedfd9;background:#f3fbf8;color:var(--teal);text-align:left;font-weight:650;line-height:1.38}
+.tour-start small{margin-top:5px;font-weight:500}
+#tour progress{display:block;accent-color:var(--teal);height:8px;width:100%;margin:5px 0 16px}
+#tour h3,#tour .parthead,#tour .begin{margin:0}
+#tour .parthead{padding:0;border:0}
+.tour-nav{display:flex;align-items:center;gap:9px;margin:15px 0 22px}
+.tour-nav button{min-height:41px;font-size:14px;font-weight:650}
+.tour-nav button:first-child{white-space:nowrap;border:1px solid var(--line);padding:8px 12px}
+.tour-nav .primary{margin:0}
+.tour-card{padding-left:13px;border-left:3px solid var(--ink)}
+.tour-card p+p{margin-top:12px}

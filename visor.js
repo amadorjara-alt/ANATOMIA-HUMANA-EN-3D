@@ -43,7 +43,7 @@ async function asset(v){
 }
 export function identify(obj,v){
  for(let p=obj;p;p=p.parent){
-   if(v.body){if(p.name===v.body.key)return 0;continue}
+   if(v.body){const i=v.parts.findIndex(part=>(part.node||v.body.key)===p.name);if(i>=0)return i;continue}
    if(v.ids){if(v.ids.has(p.name))return v.ids.get(p.name);continue}
    const id=v.parts.findIndex(part=>part.test.test(p.name.toLowerCase()))
    if(id>=0)return id

@@ -5,6 +5,7 @@ import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
 import path from 'node:path'
 import {once} from 'node:events'
+import {toursFor} from '../rutas.js'
 import {catalogViews,library} from '../clases.js'
 import {systems,names,slug} from '../catalogo.js'
 
@@ -78,6 +79,35 @@ try{
  assert.equal(await page.locator('.answer[data-ok=true]').count(),1)
  await page.locator('[data-tab="parts"]').click()
  console.log('Búsqueda, selección, aislamiento y repaso verificados')
+ let total=0,steps=0
+ for(const n of new Set(Object.values(systems).flat())){
+   const topics=catalogViews(n),guides=toursFor(n,topics)
+   assert(guides.length>0,names[n])
+   for(const guide of guides){
+     total++
+     for(const {j,i,prompt} of guide.stops){
+       assert(topics[j]?.parts[i]&&prompt,names[n]+' · '+guide.title)
+       steps++
+     }
+   }
+ }
+ console.log('Guías y pasos enlazados',total,steps)
+ await page.goto(url+'#higado/superficie')
+ await ready()
+ await page.click('[data-tab="lesson"]')
+ await page.locator('.tour-start').first().click()
+ await ready()
+ assert.match(await page.locator('.tour-card h2').textContent(),/Glisson/)
+ await capture('pasos')
+ for(let i=0;i<3;i++){await page.click('.tour-nav .primary');await ready()}
+ assert.match(await page.locator('.tour-card h2').textContent(),/vena porta/)
+ await page.reload();await ready()
+ assert.match(await page.locator('.tour-card h2').textContent(),/vena porta/)
+ await page.click('.tour-nav button:first-child');await ready()
+ assert.match(await page.locator('.tour-card h2').textContent(),/Caudado/)
+ await page.click('#tour .begin')
+ assert(await page.locator('#notes').isVisible())
+ console.log('Recorrido por tres escalas, enlace directo y regreso verificados')
  for(const width of [320,375,412,768,1024,1440]){
    await page.setViewportSize({width,height:840})
    for(const item of ['higado','pancreas/islote','cerebro/lobulos']){
@@ -93,6 +123,7 @@ try{
      console.log(width,item,info)
      assert(info.stage[0]>235&&info.stage[1]>135)
      assert(!info.collisions)
+     assert(info.tags>=4,'Faltan señaladores en '+item)
    }
  }
  if(process.env.FULL_AUDIT==='1'){
@@ -105,6 +136,8 @@ try{
        if(v.body||v.source==='Eye_L')continue
        await page.goto(url+'?curso='+slug(s)+'#'+slug(names[id])+'/'+v.key)
        await ready()
+       assert.equal(await page.locator('#views [aria-pressed=true]').textContent(),v.title)
+       assert.equal(await page.locator('#pins button').count(),v.parts.length)
        await page.locator('#partlist button:first-child').click()
        assert(await page.locator('#isolate').isEnabled())
      }
@@ -126,6 +159,7 @@ try{
    await ready()
    console.log('Ínsula',await page.locator('#status').innerText())
    await capture('allen')
+   assert.match(await page.locator('#status').innerText(),/Allen/)
    const visited=new Set()
    for(const n of Object.values(systems).flat()){
      if(visited.has(n))continue
