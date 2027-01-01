@@ -61,7 +61,7 @@ function tissue(ids,key,title,guide,rows,opts={}){
  add(ids,key,title,guide,rows.map(([n,d,e,c,short])=>[n,null,d,e,c,short]),'',{shape:key,...opts})
 }
 
-const left={angle:[-1,.13,.08]}
+const left={angle:[-1,.14,-.25]}
 add(32,'lobulos','Lóbulos','Gira hasta el polo posterior. El surco central separa frontal y parietal. Selecciona la ínsula para verla detrás de las cubiertas del surco lateral.',[
  ['Lóbulo frontal',/frontal gyrus|precentral gyrus|orbital gyri/,'Delante del surco central y encima del surco lateral. El giro precentral marca el límite posterior.','La corteza motora primaria dirige movimientos voluntarios. Las regiones prefrontales intervienen en planificación e inhibición de respuestas. En el hemisferio dominante, parte del giro frontal inferior participa en el lenguaje.',null,'Frontal'],
  ['Lóbulo parietal',/parietal lobule|postcentral gyrus|supramarginal|angular gyrus/,'Detrás del surco central. El giro poscentral recibe señales somáticas del lado opuesto.','Integra tacto, propiocepción y visión para orientar la atención y guiar acciones. El parietal posterior ayuda a situar objetos en el espacio.',null,'Parietal'],
@@ -76,7 +76,7 @@ add(32,'insula','Ínsula','Se han retirado las cubiertas del surco lateral. Sepa
  ['Giros largos',/long_insular/,'Posteriores al surco central de la ínsula.','Estas regiones intervienen en el procesamiento de señales sobre temperatura, dolor y estado fisiológico del cuerpo.'],
  ['Limen de la ínsula',/limen_insula/,'Umbral anteroinferior de la ínsula, cerca del polo temporal.','Referencia de la transición entre la base cerebral y la profundidad del surco lateral.'],
  ['Claustro',/claustrum/,'Lámina de sustancia gris medial a la corteza insular. La cápsula extrema las separa.','Mantiene conexiones extensas con la corteza. Su función exacta sigue en estudio.']
-],'v2.0/models/3d-vh-m-allen-brain.glb',{...left,hidden:[3],fallback:'insula'})
+],'v2.0/models/3d-vh-m-allen-brain.glb',{...left,hidden:[3],fallbackAngle:[.02,.08,1],fallback:'insula'})
 add(32,'limbico','Sistema límbico','Desde el hipocampo sigue el fórnix hacia los cuerpos mamilares. El circuito de Papez continúa por el tálamo anterior y el cíngulo. La amígdala se conecta con esta red más amplia.',[
  ['Hipocampo',/hippocampus/,'En el temporal medial, junto al asta inferior del ventrículo lateral.','Interviene en la formación de recuerdos episódicos y la orientación espacial. Proyecta a través del fórnix.'],
  ['Fórnix',/fornix/,'Haz de sustancia blanca arqueado bajo el cuerpo calloso.','Conduce proyecciones hipocampales hacia los cuerpos mamilares y las regiones septales.'],
@@ -99,7 +99,7 @@ add(45,'superficie','Superficie','Compara los territorios funcionales derecho e 
  ['Cápsula de Glisson',/liver_capsule/,'Capa fibrosa fina adherida al parénquima, profunda a la serosa donde esta existe. Sus prolongaciones acompañan a las ramas portales.','El tejido conjuntivo sostiene vasos y conductos. La distensión de la cápsula puede provocar dolor. Aíslala para observar su extensión.','#3c9db1','Cápsula de Glisson'],
  ['Hilio hepático',/porta_hepatis/,'Hendidura transversal de la cara visceral entre los lóbulos cuadrado y caudado.','Entran las ramas de la porta y de la arteria hepática y salen los conductos hepáticos. Las venas hepáticas drenan por otra vía hacia la cava.','#348766'],
  ['Ligamento falciforme',/falciform/,'Pliegue peritoneal entre hígado, diafragma y pared abdominal anterior.','Marca la división superficial de los lóbulos derecho e izquierdo. Su borde libre contiene el ligamento redondo, vestigio de la vena umbilical.','#cf9b37','Falciforme']
-],'Liver',{angle:[.24,-.55,1],hidden:[4],shell:[4]})
+],'Liver',{angle:[.26,-.11,1],hidden:[4],shell:[4]})
 add(45,'segmentos','Segmentos','La clasificación de Couinaud sigue la distribución portal y biliar. El IV agrupa dos subsegmentos. Rota el modelo para comparar las caras anterior y posterior.',[
  ['I · Caudado',/caudate_lobe/,'Detrás del hilio, adyacente a la cava.','Tiene drenaje venoso directo a la cava inferior.'],
  ['II · Lateral superior',/left_posterolateral/,'Porción lateral izquierda, posterior y superior.','Comparte el sector lateral izquierdo con el III.'],

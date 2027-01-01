@@ -49,11 +49,20 @@ try{
    await page.fill('#search',term);await page.press('#search','Enter');await ready()
    assert.match(await page.locator('#explain').innerText(),title)
  }
+ await page.locator('#pins .pin:visible').first().click()
+ assert.equal(await page.locator('#partlist button[aria-pressed=true]').count(),1)
+ await page.click('#all')
+ await page.locator('#model').press('ArrowRight')
+ await page.locator('#model').press('+')
+ await page.click('#home')
+ await page.click('#tags');assert.equal(await page.locator('.pin:visible').count(),0)
+ await page.click('#tags')
  await search('glisson',/Glisson/)
  await page.click('#isolate');assert.equal(await page.locator('#isolate').getAttribute('aria-pressed'),'true')
  await page.click('#home')
  await search('insulina',/Insulina/)
  await search('reil',/Reil/)
+ await capture('reil')
  await page.getByRole('button',{name:'Ver giros de la ínsula →',exact:true}).click()
  await ready()
  await page.locator('[data-tab="quiz"]').click()
@@ -89,7 +98,7 @@ try{
        if(v.body||v.source==='Eye_L')continue
        await page.goto(url+'?curso='+slug(s)+'#'+slug(names[id])+'/'+v.key)
        await ready()
-       await page.click('#partlist button:first-child')
+       await page.locator('#partlist button:first-child').click()
        assert(await page.locator('#isolate').isEnabled())
      }
      console.log('Tema revisado',names[id])
@@ -97,7 +106,7 @@ try{
    for(const [k,arr] of Object.entries(library)){
      await page.goto(url+'?curso='+k+'#'+arr[0].key)
      for(let i=0;i<arr.length;i++){
-       await page.selectOption('#organ',String(i),{force:true})
+       await page.evaluate(x=>{const select=document.querySelector('#organ');select.value=String(x);select.dispatchEvent(new Event('change'))},i)
        await ready()
      }
      console.log('Colección revisada',k)

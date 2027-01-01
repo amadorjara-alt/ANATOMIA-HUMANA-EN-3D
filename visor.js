@@ -88,6 +88,7 @@ export function batch(items){
    return {i,g}
  })
 }
+const concise={"Lóbulo cuadrado":"Cuadrado","Lóbulo caudado":"Caudado","Hilio hepático":"Hilio","Cápsula de Glisson":"Glisson","δ · Somatostatina":"Células δ","Células centroacinares":"Centroacinares","Proceso unciforme":"Unciforme","Conducto biliar":"C. biliar","Vena central":"V. central","Célula estrellada de Ito":"Célula de Ito","Célula de Kupffer":"Kupffer","Endotelio fenestrado":"Endotelio","Cápsula fibrosa":"Cápsula","Giro parahipocampal":"Parahipocampal","Giro del cíngulo":"Cíngulo","Músculos papilares":"Papilares","Tabique interventricular":"Tabique","Cuerpos mamilares":"Mamilares","Limen de la ínsula":"Limen","Ventrículo izquierdo":"Ventrículo izq.","Ventrículo derecho":"Ventrículo der.","Aurícula izquierda":"Aurícula izq.","Aurícula derecha":"Aurícula der."}
 const $=s=>document.getElementById(s),vec=(...v)=>new T.Vector3(...v)
 export function viewer(onPick){
  const cv=$('model'),host=$('stage'),pins=$('pins'),lines=$('leaders')
@@ -107,10 +108,12 @@ export function viewer(onPick){
    requested=requestAnimationFrame(()=>{requested=0;gl.render(scene,camera);labels()})
  }
  function clear(){
-   for(const m of group.children){m.material.dispose();m.geometry.dispose()}
+   for(const m of group.children){m.userData.pick.dispose();m.material.dispose();m.geometry.dispose()}
    group.clear();photos=[];pins.replaceChildren();lines.replaceChildren()
  }
  const point=vec()
+ const mapW=200,mapH=150,mask=new T.WebGLRenderTarget(mapW,mapH,{minFilter:T.NearestFilter,magFilter:T.NearestFilter})
+ const pixels=new Uint8Array(mapW*mapH*4)
  function load(items,real){
    clear()
    const data=batch(items),box=new T.Box3()
@@ -120,7 +123,9 @@ export function viewer(onPick){
      g.translate(-center.x,-center.y,-center.z).scale(scale,scale,scale)
      const material=new T.MeshStandardMaterial({color:current.parts[i].color,vertexColors:true,side:T.DoubleSide,roughness:.52,metalness:0})
      const m=new T.Mesh(g,material)
-     m.userData.i=i;group.add(m)
+     m.userData.i=i
+     m.userData.pick=new T.MeshBasicMaterial({side:T.DoubleSide,color:new T.Color((i+1)/255,0,0),toneMapped:false})
+     group.add(m)
      const pts=[],pos=g.attributes.position,n=g.index?.count||pos.count
      for(let j=0;j<n;j+=Math.max(1,Math.floor(n/450)))pts.push(vec().fromBufferAttribute(pos,g.index?g.index.getX(j):j))
      const pin=document.createElement('button'),line=document.createElementNS('http://www.w3.org/2000/svg','path')
@@ -129,7 +134,7 @@ export function viewer(onPick){
      pin.textContent=current.parts[i].short||name
      pin.onclick=()=>onPick(i);pin.setAttribute('aria-label','Señalar '+name);pin.title=name
      pins.append(pin);line.setAttribute('stroke',current.parts[i].color);lines.append(line)
-     photos.push({m,i,pts,pin,line})
+     photos.push({m,i,pts,pin,line,material})
    }
    angle=(!real&&current.fallbackAngle)||current.angle||({lobulillo:[.1,1.66,1],tubo:[.23,.68,1],osteona:[.23,.68,1],haz:[.5,.55,1],piel:[.55,.36,1],capas:[.54,.29,1]})[current.shape||current.key]||[.08,.09,1]
    repaint();frame(true)
@@ -142,7 +147,7 @@ export function viewer(onPick){
    const dir=reset?vec(...angle).normalize():camera.position.clone().sub(orbit.target).normalize()
    const c=box.getCenter(vec()),right=vec().crossVectors(camera.up,dir).normalize(),up=vec().crossVectors(dir,right)
    let d=0
-   const pad=tags&&!testing?(host.clientWidth>=570?1.4:1.25):1.11
+   const pad=tags&&!testing?(host.clientWidth>=570?1.40:1.39):1.11
    for(const {pts} of active)for(const p of pts){
      point.copy(p).sub(c)
      d=Math.max(d,point.dot(dir)+Math.max(Math.abs(point.dot(right))*pad/camera.aspect,Math.abs(point.dot(up))*1.22)/Math.tan(camera.fov*Math.PI/360))
@@ -162,12 +167,12 @@ export function viewer(onPick){
    for(let m of group.children){
      const i=m.userData.i,hot=focus===i,shell=current.shell?.includes(i)
      const fade=focus>=0&&!hot
-     m.visible=(!isolated||focus<0||hot)&&(!shell||hot||current.showShell)
+     m.visible=(!isolated||focus<0||hot)&&(!shell||hot||!!current.showShell)
      const mat=m.material
      mat.opacity=fade?.094:shell&&!isolated?(hot?.57:.23):1
      mat.transparent=mat.opacity<1;mat.depthWrite=!mat.transparent
      mat.emissive.set(current.parts[i].color);mat.emissiveIntensity=i===hover?.19:hot?.075:0
-     mat.clippingPlanes=cut?[plane]:[];m.renderOrder=fade?2:shell?1:0
+     mat.clippingPlanes=cut?[plane]:[];m.userData.pick.clippingPlanes=mat.clippingPlanes;m.renderOrder=fade?2:shell?1:0
    }
    $('isolate').disabled=focus<0||!photos.some(x=>x.i===focus)
    $('isolate').setAttribute('aria-pressed',isolated)
@@ -177,63 +182,69 @@ export function viewer(onPick){
    cv.title=''
    render()
  }
+ // Un mapa de identificadores de baja resolución resuelve las oclusiones sin lanzar
+ // un rayo por etiqueta contra todo el órgano. Cada extremo apunta a un píxel visible.
  function labels(){
-   const w=host.clientWidth,h=host.clientHeight,small=w<570,slots=[[],[]],p=vec()
+   if(testing||!tags||!photos.length)return
+   const w=host.clientWidth,h=host.clientHeight,small=w<570
+   const slots=[[],[]],areas=new Map()
    for(const pic of photos){
-     const {m,pts,pin,line,i}=pic
+     const {m,i,pin,line}=pic
      pin.hidden=true;line.style.display='none'
-     if(testing||!tags||!m.visible||focus!==-1&&i!==focus||focus===-1&&current.hidden?.includes(i))continue
-     let sx=0,sy=0,total=0
-     const all=[]
-     for(const a of pts){
-       if(cut&&plane.distanceToPoint(a)<0)continue
-       p.copy(a).project(camera)
-       if(Math.abs(p.x)>.98||Math.abs(p.y)>.98||p.z>1)continue
-       const x=(p.x+1)*w/2,y=(1-p.y)*h/2
-       sx+=x;sy+=y;total++
-       all.push({x,y,z:a.distanceToSquared(camera.position)})
-     }
-     if(!total)continue
-     sx/=total;sy/=total
-     const side=sx>w/2?1:0
+     if(!m.visible)continue
+     if(focus>=0&&i!==focus||focus<0&&m.material.transparent)m.visible=false
+     m.material=m.userData.pick
+     areas.set(i,{x:0,y:0,pts:[],pic})
+   }
+   gl.setRenderTarget(mask)
+   gl.render(scene,camera)
+   gl.readRenderTargetPixels(mask,0,0,mapW,mapH,pixels)
+   gl.setRenderTarget(null)
+   for(const {m,material,i} of photos){
+     m.material=material
+     m.visible=(!isolated||focus<0||focus===i)&&(!current.shell?.includes(i)||focus===i||!!current.showShell)
+   }
+   for(let j=0;j<pixels.length;j+=4){
+     const a=areas.get(pixels[j]-1)
+     if(!a)continue
+     const x=(j/4%mapW+.5)*w/mapW,y=h-(Math.floor(j/4/mapW)+.5)*h/mapH
+     a.x+=x;a.y+=y;a.pts.push({x,y})
+   }
+   for(const {pic,x,y,pts} of areas.values()){
+     if(!pts.length||focus<0&&(pts.length<10||current.hidden?.includes(pic.i)))continue
+     const cx=x/pts.length,cy=y/pts.length,side=cx>w/2?1:0
      let best=Infinity,pt
-     for(const t of all){
-       const score=((t.x-sx)/w)**2+((t.y-sy)/h)**2+.135*t.z/(dist*dist)
+     for(const t of pts){
+       const score=((t.x-cx)/w)**2+((t.y-cy)/h)**2
        if(score<best){pt=t;best=score}
      }
-     slots[side].push({pic,pt})
+     slots[side].push({pic,pt,weight:pts.length})
    }
    for(let side=0;side<2;side++){
-     const gap=small?30:38,margin=small?18:24,capacity=Math.max(1,Math.min(small?3:5,Math.floor(h/gap)))
-     const candidates=slots[side].sort((a,b)=>a.pt.z-b.pt.z).slice(0,capacity*2)
-     const sorted=[]
-     for(const obj of candidates){
-       const {pt,pic}=obj
-       if(focus===-1&&photos.length>1){
-         ray.setFromCamera({x:2*pt.x/w-1,y:1-2*pt.y/h},camera)
-         const hit=ray.intersectObjects(group.children.filter(x=>x.visible&&!x.material.transparent),false)
-           .find(a=>!cut||plane.distanceToPoint(a.point)>=0)
-         if(hit&&hit.object!==pic.m)continue
-       }
-       sorted.push(obj)
-       if(sorted.length===capacity)break
-     }
+     const gap=small?32:40,margin=small?19:23
+     const capacity=Math.max(1,Math.min(small?3:5,Math.floor((h-4)/gap)))
+     const sorted=slots[side].sort((a,b)=>b.weight-a.weight).slice(0,capacity)
      sorted.sort((a,b)=>a.pt.y-b.pt.y)
      let last=margin-gap
      for(const [k,{pic,pt}] of sorted.entries()){
-       const {pin,line,i}=pic
+       const {pin,line,i}=pic,p=current.parts[i]
        let y=Math.max(last+gap,Math.min(h-margin-(sorted.length-k-1)*gap,pt.y))
        if(y>h-margin+1)continue
        pin.hidden=false;pin.classList.toggle('hot',i===focus)
+       const label=small?concise[p.name]||p.short||p.name:p.short||p.name
+       pin.textContent=label
        pin.style[side?'left':'right']='auto';pin.style[side?'right':'left']=small?'5px':'14px'
-       let x=side?w-(small?5:14)-pin.offsetWidth:pin.offsetWidth+(small?5:14)
-       if((side?x<pt.x+10:x>pt.x-10)&&Math.abs(pt.y-y)<25){
+       if(pin.scrollWidth>pin.clientWidth+1)pin.textContent='N.º '+(i+1)
+       const edge=side?w-(small?5:14)-pin.offsetWidth:pin.offsetWidth+(small?5:14)
+       const near=side?edge<pt.x+12:edge>pt.x-12
+       if(near&&Math.abs(pt.y-y)<25){
          if(pt.y-39>=last+gap&&pt.y>=margin+39)y=pt.y-39
          else if(pt.y+39<=h-margin-(sorted.length-k-1)*gap)y=pt.y+39
          else if(focus===-1){pin.hidden=true;continue}
        }
        pin.style.top=y+'px';last=y;line.style.display=''
-       const mx=x+(pt.x-x)*.38
+       const x=near?(side?Math.min(w-8,edge+12):Math.max(8,edge-12)):edge
+       const mx=near?x:x+(pt.x-x)*.29
        line.setAttribute('d','M'+x+' '+y+' H'+mx+' L'+pt.x+' '+pt.y+' m-2.6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0')
      }
    }

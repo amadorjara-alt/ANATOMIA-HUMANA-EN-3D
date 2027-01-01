@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: 22
       - run: npm install --ignore-scripts --no-save --package-lock=false playwright@1.53.2
-      - run: SNAPSHOTS=1 CHROME_BIN="$(command -v google-chrome)" node --experimental-default-type=module pruebas/aula.mjs
+      - run: SNAPSHOTS=1 FULL_AUDIT=1 CHROME_BIN="$(command -v google-chrome)" node --experimental-default-type=module pruebas/aula.mjs

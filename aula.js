@@ -152,7 +152,7 @@ function entries(){
  const list=$('partlist');list.replaceChildren()
  $('partTitle').textContent='Partes · '+view.parts.length
  view.parts.forEach((p,i)=>{
-   const b=button('',()=>choose(i),'choice');b.append(el('span',p.name))
+   const b=button('',()=>choose(i),'choice');b.append(el('small',String(i+1),'ordinal'),el('span',p.name))
    b.style.setProperty('--ink',p.color);list.append(b)
  })
  explain()
