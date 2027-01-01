@@ -15,6 +15,23 @@ Kristen Browne y Heidi Schlehlein (2022), HuBMAP. Objetos de referencia derivado
 - [Riñón masculino izquierdo, v1.2](https://doi.org/10.48539/HBM562.JGPS.244)
 - [Corazón masculino, v1.2](https://doi.org/10.48539/HBM373.VSTV.568)
 
+Además se incluyen bajo CC BY 4.0 estos archivos de Kristen Browne y Heidi Schlehlein, HuBMAP (2022–2023). Cada enlace recoge su procedencia, autores y DOI.
+
+- [VH_M_Spinal_Cord.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/spinal-cord-male.md)
+- [VH_M_Knee_L.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/knee-male-left.md)
+- [VH_M_Small_Intestine.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/small-intestine-male.md)
+- [SBU_M_Intestine_Large.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/large-intestine-male.md)
+- [VH_M_Urinary_Bladder.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/urinary-bladder-male.md)
+- [VH_M_Ureter_L.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/ureter-male-left.md)
+- [VH_M_Thymus.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/thymus-male.md)
+- [VH_F_Fallopian_Tube_L.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/fallopian-tube-female-left.md)
+- [VH_M_Prostate.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/prostate-male.md)
+- [VH_M_Spleen.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/spleen-male.md)
+- [VH_F_Uterus.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.3/markdown/ref-organs/uterus-female.md)
+- [3d-vh-m-larynx.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.4/markdown/ref-organs/3d-vh-m-larynx.md)
+- [3d-vh-m-trachea.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.4/markdown/ref-organs/3d-vh-m-trachea.md)
+- [3d-vh-m-main-bronchus.glb](https://github.com/hubmapconsortium/ccf-releases/blob/b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.4/markdown/ref-organs/3d-vh-m-main-bronchus.md)
+
 Otras reconstrucciones se consultan desde la [biblioteca de Human Reference Atlas](https://humanatlas.io/3d-reference-library). Se adaptan encuadre, grupos, material e iluminación durante la visualización. Los giros profundos de la ínsula se estudian en el [modelo de Allen y HuBMAP](https://doi.org/10.48539/HBM946.SSFX.636), un hemisferio reflejado bajo los [términos de Allen Institute](https://alleninstitute.org/legal/terms-use). No se redistribuye ese binario.
 
 ## Nomenclatura y referencias

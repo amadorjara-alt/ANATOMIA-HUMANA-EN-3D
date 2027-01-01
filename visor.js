@@ -17,7 +17,7 @@ export function urls(v){
  }
  const name=src.includes('/')?src:'v1.3/models/'+(src.endsWith('.glb')?src:'VH_M_'+src+'.glb')
  const paths=['https://cdn.humanatlas.io/hra-releases/','https://raw.githubusercontent.com/hubmapconsortium/ccf-releases/main/','https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@main/'].map(p=>p+name)
- if(['Liver','Pancreas','Kidney_L','Heart'].includes(src))paths.unshift('./modelos/'+name.split('/').pop())
+ if(src!=='Eye_L'&&!src.includes('allen-brain'))paths.unshift('./modelos/'+name.split('/').pop())
  return paths
 }
 async function asset(v){
@@ -299,6 +299,12 @@ export function viewer(onPick){
        }
      }catch(err){
        if(token!==seq)return
+       if(v.fallback){
+         load(esquema({...v,shape:v.fallback}),false)
+         note.textContent='Esquema 3D · Referencia sin conexión'
+         $('retry').hidden=false
+         return
+       }
        note.textContent='No se pudo cargar la vista'
        $('failure').textContent='La guía sigue disponible. Comprueba la conexión o prueba otra vista.'
        $('failure').hidden=false;$('retry').hidden=false
