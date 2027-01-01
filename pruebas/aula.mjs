@@ -26,10 +26,17 @@ const errors=[]
 let browser
 try{
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined,args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']})
+ const remote=process.env.ONLINE==='1'
  const page=await browser.newPage({viewport:{width:1400,height:880}})
  page.on('pageerror',err=>{errors.push(err.message);console.error(err.message)})
  page.on('console',msg=>{if(msg.type()==='error'&&!msg.text().includes('Failed to load resource'))errors.push(msg.text())})
- await page.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort())
+ const allowed=['https://cdn.humanatlas.io/hra-releases/','https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/','https://raw.githubusercontent.com/MervinR07/open-anatomy-3d/','https://raw.githubusercontent.com/hubmapconsortium/ccf-releases/','https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@main/']
+ let online=false
+ await page.route('**/*',route=>{
+   const req=route.request().url()
+   return (req.startsWith(url)||online&&allowed.some(s=>req.startsWith(s)))?route.continue():route.abort()
+ })
+ page.on('response',r=>{if(online&&r.url().endsWith('.glb'))console.log(r.status(),r.url())})
  async function capture(name){
    if(!process.env.SNAPSHOTS)return
    const jpg=await page.screenshot({type:'jpeg',quality:69})
@@ -37,7 +44,7 @@ try{
    for(let j=0;j<text.length;j+=5000)console.log('IMG_'+name+' '+text.slice(j,j+5000))
  }
  const ready=async()=>{
-   await page.locator('#stage[aria-busy=false]').waitFor({timeout:16000})
+   await page.locator('#stage[aria-busy=false]').waitFor({timeout:online?60000:16000})
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
    assert.equal(await page.locator('#failure').isVisible(),false,await page.locator('#title').textContent())
    assert.equal(await page.locator('#partlist button').count(),await page.locator('#pins .pin').count())
@@ -110,6 +117,43 @@ try{
        await ready()
      }
      console.log('Colección revisada',k)
+   }
+ }
+ if(remote){
+   online=true
+   await page.setViewportSize({width:1280,height:850})
+   await page.goto(url+'?online=1#cerebro/insula')
+   await ready()
+   console.log('Ínsula',await page.locator('#status').innerText())
+   await capture('allen')
+   const visited=new Set()
+   for(const n of Object.values(systems).flat()){
+     if(visited.has(n))continue
+     visited.add(n)
+     for(const v of catalogViews(n)){
+       if(!v.body&&v.source!=='Eye_L')continue
+       await page.goto(url+'?curso='+slug(Object.keys(systems).find(s=>systems[s].includes(n)))+'#'+slug(names[n])+'/'+v.key)
+       await page.waitForFunction(name=>document.querySelector('h1')?.textContent===name,names[n])
+       await page.locator('#stage[aria-busy=false]').waitFor({timeout:60000})
+       console.log(names[n],await page.locator('#status').innerText(),await page.locator('.pin').count())
+       try{await ready()}catch(e){errors.push('Vista externa de '+names[n]+', '+e.message)}
+     }
+   }
+   for(const [sex,system,key,re] of [['male','Digestivo','liver',/Hígado/],['female','Reproductor','ovary_l',/Ovario/]]){
+     await page.goto(url+'?modelo='+sex+'&sistema='+system+'&pieza='+key)
+     await page.waitForURL('**/atlas.html?*')
+     await page.locator('#clase:visible, #msg.warn').first().waitFor({timeout:60000}).catch(()=>{})
+     console.log('Atlas',sex,await page.locator('#title').textContent(),await page.locator('#msg').textContent(),await page.locator('#clase').getAttribute('href'))
+     if(!re.test(await page.locator('#title').textContent()))errors.push('Selección del atlas '+key)
+   }
+   for(const key of ['corazon','nefrona','alveolos','limbico','neurona','linfa','inmune']){
+     await page.goto(url+'laboratorio.html#'+key)
+     await page.waitForFunction(()=>document.querySelector('#part')?.textContent)
+     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+     console.log('Laboratorio',key,await page.locator('#heading').innerText(),await page.locator('#part').innerText())
+     let before=await page.locator('#part').innerText()
+     await page.click('#next')
+     assert.notEqual(await page.locator('#part').innerText(),before)
    }
  }
  assert.deepEqual(errors,[])
