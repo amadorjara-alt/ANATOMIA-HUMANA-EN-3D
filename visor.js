@@ -90,6 +90,18 @@ export function batch(items){
  })
 }
 const concise={"Lóbulo cuadrado":"Cuadrado","Lóbulo caudado":"Caudado","Hilio hepático":"Hilio","Cápsula de Glisson":"Glisson","δ · Somatostatina":"Células δ","Células centroacinares":"Centroacinares","Proceso unciforme":"Unciforme","Conducto biliar":"C. biliar","Vena central":"V. central","Célula estrellada de Ito":"Célula de Ito","Célula de Kupffer":"Kupffer","Endotelio fenestrado":"Endotelio","Cápsula fibrosa":"Cápsula","Giro parahipocampal":"Parahipocampal","Giro del cíngulo":"Cíngulo","Músculos papilares":"Papilares","Tabique interventricular":"Tabique","Cuerpos mamilares":"Mamilares","Limen de la ínsula":"Limen","Ventrículo izquierdo":"Ventrículo izq.","Ventrículo derecho":"Ventrículo der.","Aurícula izquierda":"Aurícula izq.","Aurícula derecha":"Aurícula der."}
+function labelFor(p,small){
+ const label=small?concise[p.name]||p.short||p.name:p.short||p.name
+ const lung=p.name.match(/^Lóbulo (superior|medio|inferior) del pulmón (derecho|izquierdo)$/)
+ if(lung){
+   const part=lung[1][0].toUpperCase()+lung[1].slice(1)
+   return (small?part.slice(0,3)+'.':part)+(lung[2]==='derecho'?' der.':' izq.')
+ }
+ return label.replace(/^Giro corta accesoria|^Giro corto accesorio de la ínsula/,'Giro accesorio')
+   .replace('Lobulillo parietal superior y precúneo','Parietal sup.')
+   .replace(/^Giro temporal superior/,'Temporal sup.'+(p.name.includes('anterior')?' ant.':' post.'))
+   .replace(/^Giro /,small?'':'Giro ').replace(/^Músculo /,'').replace(/^Arteria /,'A. ').replace(/^Vena /,'V. ')
+}
 const $=s=>document.getElementById(s),vec=(...v)=>new T.Vector3(...v)
 export function viewer(onPick){
  const cv=$('model'),host=$('stage'),pins=$('pins'),lines=$('leaders')
@@ -241,10 +253,10 @@ export function viewer(onPick){
        let y=Math.max(last+gap,Math.min(h-margin-(sorted.length-k-1)*gap,pt.y))
        if(y>h-margin+1)continue
        pin.hidden=false;pin.classList.toggle('hot',i===focus)
-       const label=small?concise[p.name]||p.short||p.name:p.short||p.name
+       const label=labelFor(p,small)
        pin.textContent=label
        pin.style[side?'left':'right']='auto';pin.style[side?'right':'left']=small?'5px':'14px'
-       if(pin.scrollWidth>pin.clientWidth+1)pin.textContent='N.º '+(i+1)
+       if(pin.scrollWidth>pin.clientWidth)pin.textContent='N.º '+(i+1)
        const edge=side?w-(small?5:14)-pin.offsetWidth:pin.offsetWidth+(small?5:14)
        const near=side?edge<pt.x+12:edge>pt.x-12
        if(near&&Math.abs(pt.y-y)<25){

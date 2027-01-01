@@ -81,6 +81,8 @@ try{
  await search('glisson',/Glisson/)
  await page.click('#isolate');assert.equal(await page.locator('#isolate').getAttribute('aria-pressed'),'true')
  await page.click('#home')
+ await search('TA2 5502',/Reil/)
+ await search('Caput pancreatis',/Cabeza/)
  await search('insulina',/Insulina/)
  await search('reil',/Reil/)
  await capture('reil')
@@ -199,6 +201,39 @@ try{
      }
      console.log('Colección revisada',k)
    }
+ }
+ if(process.env.DEEP_AUDIT==='1'){
+   await page.setViewportSize({width:390,height:844})
+   let visited=0,reviewed=0
+   const done=new Set()
+   for(const [s,ids] of Object.entries(systems))for(const n of ids){
+     if(done.has(n))continue
+     done.add(n)
+     const topics=catalogViews(n),guides=toursFor(n,topics)
+     for(const [index,guide] of guides.entries()){
+       let pos=0
+       for(const {j,i} of guide.stops){
+         const v=topics[j]
+         if(pos===0)await page.goto(url+'?curso='+slug(s)+'&guia='+(index+1)+'&paso=1#'+slug(names[n])+'/'+v.key)
+         else await page.locator('.tour-nav .primary').click()
+         pos++
+         const name=v.parts[i].name
+         await page.waitForFunction(name=>document.querySelector('.tour-card h2')?.textContent===name,name,{timeout:5000})
+         if(!v.body&&v.source!=='Eye_L'){
+           await ready()
+           assert(await page.locator('#isolate').isEnabled(),names[n]+' · '+name)
+           assert.equal(await page.locator('[aria-pressed=true].choice span').textContent(),name)
+           assert.equal(await page.locator('.pin:visible').count(),1,names[n]+' · '+name+' sin señalador')
+         }
+         assert.equal(await page.locator('#tour progress').getAttribute('value'),String(pos))
+         visited++
+       }
+       reviewed++
+     }
+     console.log('Guías en teléfono',names[n],reviewed,visited)
+   }
+   assert.equal(reviewed,total)
+   assert.equal(visited,steps)
  }
  if(remote){
    online=true

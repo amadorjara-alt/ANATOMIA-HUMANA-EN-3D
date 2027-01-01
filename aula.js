@@ -1,6 +1,6 @@
 import {names,db,organs,systems,slug,norm,classUrl} from './catalogo.js'
 import {fichas,lecturas,recorridos} from './estudio.js'
-import {catalogViews,library,alias,labs,extras,ta,vocab} from './clases.js'
+import {catalogViews,library,alias,labs,extras,ta,vocab,termFor} from './clases.js'
 
 import {toursFor} from './rutas.js'
 
@@ -172,7 +172,8 @@ function explain(){
  if(p){
    target.style.setProperty('--ink',p.color)
    target.append(el('small','PIEZA '+(part+1)+' DE '+view.parts.length,'eyebrow'),el('h2',p.name))
-   if(vocab[p.name])target.append(el('span',vocab[p.name][1]+' · TA2 '+vocab[p.name][0],'item-note'))
+   const term=termFor(id,view,p.name)
+   if(term)target.append(el('span',term[1]+' · TA2 '+term[0],'item-note'))
    if(p.bp)target.append(el('span',p.en+' · '+p.bp,'item-note'))
    target.append(el('p',p.location))
    if(p.role)target.append(el('h3',p.bp?'Datos de la pieza':'Función y relaciones'),el('p',p.role))
@@ -342,14 +343,14 @@ for(const n of allIds){
  catalogViews(n).forEach((v,j)=>{
    register(v.title,names[n],vocab[v.title]?.join(' ')||'',[group,n,j,-1],2)
    v.parts.forEach((p,i)=>{
-     const words=[vocab[p.name]?.join(' '),p.location,p.role,p.en,p.bp,(n===45&&p.name.includes('Glisson'))?'gibson cápsula de gibson':''].join(' ')
+     const words=[termFor(n,v,p.name)?.join(' '),p.location,p.role,p.en,p.bp,(n===45&&p.name.includes('Glisson'))?'gibson cápsula de gibson':''].join(' ')
      register(p.name,names[n]+' · '+v.title,words,[group,n,j,i],3)
    })
  })
 }
 for(const k of collections)library[k].forEach((v,n)=>v.parts.forEach((p,i)=>register(p.name,'Piezas · '+v.group,p.bp+' '+p.en,[k,n,0,i],6)))
 function matches(input){
- const raw=norm(input.trim()).replace(/\bgibson\b/g,'glisson')
+ const raw=norm(input.trim()).replace(/\bgibson\b/g,'glisson').replace(/^ta2\s*[-·:]?\s*(?=\d+$)/,'')
  const q=({'islotes':'islote de langerhans','islotes de langerhans':'islote de langerhans','lobulillos hepaticos':'lobulillo','lobulillo hepatico':'lobulillo','conducto de wirsung':'wirsung','celulas de kupffer':'kupffer','celula de ito':'ito','hemisferios cerebrales':'cerebro','lobulos cerebrales':'lobulos','celula beta':'insulina','celula alfa':'glucagon','valvula mitral':'mitral','valvula tricuspide':'tricuspide','tejido hepatico':'hepatocitos'})[raw]||raw
  const words=String(q).split(/\s+/)
  if(typeof q!=='string'||!q)return []
