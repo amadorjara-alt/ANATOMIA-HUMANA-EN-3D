@@ -115,3 +115,5 @@ body.wide{overflow:hidden}body.wide #expand{background:var(--teal);color:white}
 }
 @media(max-width:385px){header{gap:7px;padding:9px}.brand{font-size:16px}nav{gap:8px}.zoom button{min-width:26px}.controls>button{padding:6px}#slice{width:40px}#context svg{display:none}}
 @media(max-height:620px) and (min-width:761px){main{height:auto;min-height:550px}#content,#organs{max-height:450px}}
+
+#organs,#views{position:relative}

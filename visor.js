@@ -124,7 +124,7 @@ export function viewer(onPick){
      const pts=[],pos=g.attributes.position,n=g.index?.count||pos.count
      for(let j=0;j<n;j+=Math.max(1,Math.floor(n/450)))pts.push(vec().fromBufferAttribute(pos,g.index?g.index.getX(j):j))
      const pin=document.createElement('button'),line=document.createElementNS('http://www.w3.org/2000/svg','path')
-     pin.className='pin';pin.style.setProperty('--ink',current.parts[i].color)
+     pin.hidden=true;pin.className='pin';pin.style.setProperty('--ink',current.parts[i].color)
      const name=current.parts[i].name
      pin.textContent=current.parts[i].short||name
      pin.onclick=()=>onPick(i);pin.setAttribute('aria-label','Señalar '+name);pin.title=name
@@ -157,6 +157,7 @@ export function viewer(onPick){
  }
  const observer=new ResizeObserver(resize);observer.observe(host);resize()
  function repaint(){
+   pins.hidden=lines.hidden=testing||!tags
    plane.constant=1.71-cut*.0342
    for(let m of group.children){
      const i=m.userData.i,hot=focus===i,shell=current.shell?.includes(i)

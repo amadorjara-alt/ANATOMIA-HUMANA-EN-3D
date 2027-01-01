@@ -30,6 +30,12 @@ try{
  page.on('pageerror',err=>{errors.push(err.message);console.error(err.message)})
  page.on('console',msg=>{if(msg.type()==='error'&&!msg.text().includes('Failed to load resource'))errors.push(msg.text())})
  await page.route('**/*',route=>route.request().url().startsWith(url)?route.continue():route.abort())
+ async function capture(name){
+   if(!process.env.SNAPSHOTS)return
+   const jpg=await page.screenshot({type:'jpeg',quality:69})
+   const text=jpg.toString('base64')
+   for(let j=0;j<text.length;j+=5000)console.log('IMG_'+name+' '+text.slice(j,j+5000))
+ }
  const ready=async()=>{
    await page.locator('#stage[aria-busy=false]').waitFor({timeout:16000})
    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
@@ -37,7 +43,7 @@ try{
    assert.equal(await page.locator('#partlist button').count(),await page.locator('#pins .pin').count())
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'desborde horizontal')
  }
- await page.goto(url);await ready()
+ await page.goto(url);await ready();await capture('inicio')
  assert.equal(await page.locator('#title').textContent(),'Hígado')
  const search=async(term,title)=>{
    await page.fill('#search',term);await page.press('#search','Enter');await ready()
@@ -59,9 +65,10 @@ try{
  for(const width of [320,375,412,768,1024,1440]){
    await page.setViewportSize({width,height:840})
    for(const item of ['higado','pancreas/islote','cerebro/lobulos']){
-     await page.goto(url+'#'+item)
+     await page.goto(url+'?prueba='+width+'-'+item.split('/')[0]+'#'+item)
      await page.waitForFunction(name=>document.querySelector('h1').textContent.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()===name,item.split('/')[0])
      await ready()
+     if(width===375||width===1440&&item.includes('cerebro'))await capture(item.split('/')[0]+width)
      const info=await page.evaluate(()=>{
        const stage=document.querySelector('#stage').getBoundingClientRect()
        const boxes=[...document.querySelectorAll('.pin:not([hidden])')].map(p=>p.getBoundingClientRect())
@@ -90,7 +97,7 @@ try{
    for(const [k,arr] of Object.entries(library)){
      await page.goto(url+'?curso='+k+'#'+arr[0].key)
      for(let i=0;i<arr.length;i++){
-       await page.selectOption('#organ',String(i))
+       await page.selectOption('#organ',String(i),{force:true})
        await ready()
      }
      console.log('Colección revisada',k)

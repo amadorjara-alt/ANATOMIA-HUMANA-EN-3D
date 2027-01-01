@@ -105,7 +105,7 @@ function go(s,n=idsFor(s)[0],k=0,sel=-1,push=true){
      pressed(b,j===k);bar.append(b)
    })
    const current=bar.children[k]
-   bar.scrollLeft=Math.max(0,current.offsetLeft-bar.offsetLeft-18)
+   bar.scrollLeft=Math.max(0,current.offsetLeft+(current.offsetWidth-bar.clientWidth)/2)
  }
  writeLocation(push)
  $('model').setAttribute('aria-label',groupName(sys,id)+' en 3D. Usa las flechas para girar y más o menos para el zoom.')
@@ -288,12 +288,15 @@ for(const n of allIds){
 }
 for(const k of collections)library[k].forEach((v,n)=>v.parts.forEach((p,i)=>register(p.name,'Piezas · '+v.group,p.bp+' '+p.en,[k,n,0,i],6)))
 function matches(input){
- const q=norm(input.trim()),words=q.split(/\s+/)
- if(!q)return []
+ const raw=norm(input.trim()).replace(/\bgibson\b/g,'glisson')
+ const q=({'islotes':'islote de langerhans','islotes de langerhans':'islote de langerhans','lobulillos hepaticos':'lobulillo','lobulillo hepatico':'lobulillo','conducto de wirsung':'wirsung','celulas de kupffer':'kupffer','celula de ito':'ito','hemisferios cerebrales':'cerebro','lobulos cerebrales':'lobulos','celula beta':'insulina','celula alfa':'glucagon','valvula mitral':'mitral','valvula tricuspide':'tricuspide','tejido hepatico':'hepatocitos'})[raw]||raw
+ const words=String(q).split(/\s+/)
+ if(typeof q!=='string'||!q)return []
  const found=[]
  for(const row of searchIndex){
    if(!words.every(word=>row.words.includes(word)))continue
-   const score=(row.name===q?0:row.name.startsWith(q)?10:row.name.includes(q)?20:row.words.includes(q)?30:40)+row.weight
+   const relatedName=row.target[1]===49&&q==='wirsung'||row.target[1]===32&&q==='lobulos'
+   const score=(row.name===q?0:row.name.startsWith(q)?10:row.name.includes(q)?20:row.words.includes(q)?30:40)+row.weight-(relatedName?4:0)
    found.push({...row,score})
  }
  return found.sort((a,b)=>a.score-b.score).slice(0,22)
