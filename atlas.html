@@ -266,9 +266,10 @@ let o=new T.Mesh(new T.SphereGeometry(.024,24,16),new T.MeshStandardMaterial({co
 rows=rows.filter(r=>r.mesh.length);root.updateMatrixWorld(true)
 prepareFigure();separateCartilage();addLandmarks();let fitted=false;try{fitted=fitLungs(atlas)}catch(e){console.warn(e)}if(!fitted)for(let r of rows.filter(a=>a.i===46)){r.d='Se ve el árbol bronquial. Usa Explorar en 3D para recargar la superficie del pulmón. '+r.d;r.n='Árbol bronquial · '+(r.key.endsWith('_l')?'Izq.':'Der.')} buildLabels();makeQuick();$('msg').style.pointerEvents='none';$('msg').onclick=null;refresh()
 if(firstSelection){
- const item=rows.find(x=>x.key===firstSelection||String(x.i)===firstSelection)
+ const requested=firstSelection,item=rows.find(x=>x.key===requested||String(x.i)===requested)
  firstSelection=null
  if(item&&item.i!==82)selectAny(item)
+ else if(['47','93'].includes(requested))textLesson(Number(requested))
 }
 }
 

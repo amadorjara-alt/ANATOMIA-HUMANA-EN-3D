@@ -2,6 +2,8 @@ import {names,db,organs,systems,slug,norm,classUrl} from './catalogo.js'
 import {fichas,lecturas,recorridos} from './estudio.js'
 import {catalogViews,library,alias,labs,extras,ta,vocab} from './clases.js'
 
+import {toursFor} from './rutas.js'
+
 const $=id=>document.getElementById(id)
 const el=(tag,txt='',cls='')=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e}
 const button=(name,click,cls)=>{const e=el('button',name,cls);e.onclick=click;return e}
@@ -24,6 +26,7 @@ const rowFor=id=>db.find(r=>r.i===id)
 const partKey=(v,i)=>v.parts[i]?.bp||String(i+1)
 const labNames={limbico:'Circuito límbico',neurona:'Neurona',corazon:'Corazón y ECG',alveolos:'Alvéolos',nefrona:'Nefrona',linfa:'Ganglio linfático',inmune:'Defensas'}
 const $sys=$('system'),$organ=$('organ'),$content=$('content'),$search=$('search'),results=$('results')
+let tours=[],route=null
 let sys,id,topic,views,view,part=-1,tab='parts',model,serial=0,quizStep=0,quizScore=0,quizIndices=[],lastCourse
 const isLib=()=>inCollection(sys)
 const courseFor=(n,prefer=sys)=>systems[prefer]?.includes(n)?prefer:normalSystems.find(s=>systems[s].includes(n))
@@ -50,7 +53,8 @@ function readLocation(){
 }
 function writeLocation(push){
  const hash=isLib()?view.key:slug(names[id])+'/'+view.key
- const url='?curso='+slug(sys)+'#'+hash+(part>=0?'/'+partKey(view,part):'')
+ const step=route?'&guia='+(route.index+1)+'&paso='+(route.pos+1):''
+ const url='?curso='+slug(sys)+step+'#'+hash+(part>=0?'/'+partKey(view,part):'')
  if(location.search+location.hash!==url)history[push?'pushState':'replaceState']({},'',url)
 }
 function options(){
@@ -83,12 +87,14 @@ function options(){
 function labLink(){
  const row=rowFor(id),sex=row?.sex||'male'
  const target=isLib()?'Cuerpo 3D':sys
- const piece=isLib()||[47,93].includes(id)?'':'&pieza='+encodeURIComponent(row?.key||id)
+ const piece=isLib()?'':'&pieza='+encodeURIComponent([47,93].includes(id)?id:(row?.key||id))
  return './atlas.html?modelo='+sex+'&sistema='+encodeURIComponent(target)+piece
 }
 function go(s,n=idsFor(s)[0],k=0,sel=-1,push=true){
  const moved=sys!==s||id!==n
  sys=s;id=n;views=listFor(sys,id);topic=k;view=views[k];part=sel
+ route=null;tours=isLib()?[]:toursFor(id,views)
+ $('tour').hidden=true;$('notes').hidden=false
  if(!isLib())lastCourse=[s,n,k,sel]
  closeSearch();$search.value=''
  if(moved)options()
@@ -105,7 +111,7 @@ function go(s,n=idsFor(s)[0],k=0,sel=-1,push=true){
      pressed(b,j===k);bar.append(b)
    })
    const current=bar.children[k]
-   bar.scrollLeft=Math.max(0,current.offsetLeft-bar.offsetLeft-18)
+   bar.scrollLeft=Math.max(0,current.offsetLeft+(current.offsetWidth-bar.clientWidth)/2)
  }
  writeLocation(push)
  $('model').setAttribute('aria-label',groupName(sys,id)+' en 3D. Usa las flechas para girar y más o menos para el zoom.')
@@ -152,7 +158,7 @@ function entries(){
  const list=$('partlist');list.replaceChildren()
  $('partTitle').textContent='Partes · '+view.parts.length
  view.parts.forEach((p,i)=>{
-   const b=button('',()=>choose(i),'choice');b.append(el('span',p.name))
+   const b=button('',()=>choose(i),'choice');b.append(el('small',String(i+1),'ordinal'),el('span',p.name))
    b.style.setProperty('--ink',p.color);list.append(b)
  })
  explain()
@@ -174,6 +180,7 @@ function explain(){
  }else{
    target.style.removeProperty('--ink')
    target.append(el('h2',isLib()?'Guía de la región':view.title),el('p',view.guide))
+   if(!isLib())target.append(button('Empezar clase guiada →',()=>display('lesson'),'begin'))
    if(vocab[view.title])target.append(el('span',vocab[view.title][1]+' · TA2 '+vocab[view.title][0],'item-note'))
  }
  const next=$('continue')
@@ -186,11 +193,17 @@ function explain(){
  }
 }
 function details(){
- const lesson=$('lesson'),links=$('readMore'),refs=$('refs').querySelector('div')
+ const lesson=$('notes'),links=$('readMore'),refs=$('refs').querySelector('div')
  lesson.replaceChildren();links.replaceChildren();refs.replaceChildren();$('refs').open=false
  if(!isLib()){
    const [term,parts,role,sources]=fichas[id]
    lesson.append(el('small','CLASE · '+sys.toUpperCase(),'eyebrow'),el('h2',names[id]),el('span',ta[id]?ta[id][1]+' · TA2 '+ta[id][0]:term,'item-note'))
+   lesson.append(el('h3','Clase paso a paso'))
+   tours.forEach(({title,stops},j)=>{
+     const b=button('',()=>walk(j,0,true),'tour-start')
+     b.append(el('span',title),el('small',stops.length+' pasos →'))
+     lesson.append(b)
+   })
    const row=rowFor(id)
    if(row?.d)lesson.append(el('h3','Ubicación y relaciones'),el('p',row.d))
    lesson.append(el('h3','Organización'),el('p',parts),el('h3','Función'),el('p',role))
@@ -220,7 +233,55 @@ function details(){
  const info=view.ids?'BodyParts3D © DBCLS. Adaptación de Alexis Parrón, CC BY-SA 4.0. Modelo masculino.':!view.source?'Esquema educativo ampliado, sin escala real.':view.body?'Open Anatomy 3D · BodyParts3D.':view.source.includes('allen')?'Allen Institute y HuBMAP. Modelo de hemisferio reflejado.':'Human Reference Atlas · HuBMAP. Geometría de referencia, CC BY 4.0.'
  refs.append(el('p',info+' Colores de estudio. Sin uso diagnóstico.'),link('Créditos y licencias ↗','https://github.com/amadorjara-alt/ANATOMIA-HUMANA-EN-3D/blob/main/FUENTES.md'))
 }
-function display(which){
+// Una guía se puede compartir en cualquier paso y conserva el color de la pieza.
+function walk(index,pos,push=false){
+ const tour=tours[index],stop=tour?.stops[pos]
+ if(!stop)return
+ const {j,i,prompt}=stop
+ const changed=topic!==j
+ if(changed)go(sys,id,j,i,push)
+ else {
+   part=i
+   if(!isLib())lastCourse=[sys,id,topic,part]
+   explain()
+ }
+ route={index,pos};writeLocation(push&&!changed)
+ display('lesson',true)
+ $('notes').hidden=true
+ const panel=$('tour'),p=view.parts[i]
+ panel.hidden=false;panel.replaceChildren()
+ const nav=el('div','','tour-nav')
+ const prev=button('‹ Atrás',()=>walk(index,pos-1))
+ prev.disabled=pos===0
+ const last=pos+1===tour.stops.length
+ const next=button(last?'Repasar esta vista':'Siguiente →',()=>last?display('quiz'):walk(index,pos+1),'primary')
+ nav.append(prev,next)
+ const header=el('div','','parthead')
+ header.append(el('small','PASO '+(pos+1)+' DE '+tour.stops.length,'eyebrow'),button('Salir',()=>display('lesson'),'begin'))
+ const progress=el('progress')
+ progress.max=tour.stops.length;progress.value=pos+1;progress.setAttribute('aria-label','Avance de la guía')
+ const result=el('div','','tour-card')
+ result.style.setProperty('--ink',p.color)
+ result.append(el('h2',p.name),el('p',p.location))
+ if(p.role)result.append(el('p',p.role))
+ panel.append(header,progress,el('h3',tour.title),el('p',prompt),nav,result)
+ $('hint').textContent='Paso '+(pos+1)+' · '+p.name
+ if(innerWidth<=760)$('viewer').scrollIntoView({block:'start'})
+ $content.scrollTop=0
+ next.focus({preventScroll:true})
+}
+function openLocation(){
+ const params=new URLSearchParams(location.search)
+ const index=Number(params.get('guia'))-1,pos=Number(params.get('paso')||1)-1
+ go(...readLocation(),false)
+ if(Number.isInteger(index)&&Number.isInteger(pos)&&tours[index]?.stops[pos])walk(index,pos)
+}
+function display(which,inTour=false){
+ if(route&&!inTour){
+   route=null;writeLocation(false)
+   $('tour').hidden=true;$('notes').hidden=false
+   $('hint').textContent='Arrastra para girar · Toca una pieza para estudiarla'
+ }
  tab=which
  for(const b of document.querySelectorAll('[data-tab]')){
    pressed(b,b.dataset.tab===which);$(b.dataset.tab).hidden=b.dataset.tab!==which
@@ -288,12 +349,15 @@ for(const n of allIds){
 }
 for(const k of collections)library[k].forEach((v,n)=>v.parts.forEach((p,i)=>register(p.name,'Piezas · '+v.group,p.bp+' '+p.en,[k,n,0,i],6)))
 function matches(input){
- const q=norm(input.trim()),words=q.split(/\s+/)
- if(!q)return []
+ const raw=norm(input.trim()).replace(/\bgibson\b/g,'glisson')
+ const q=({'islotes':'islote de langerhans','islotes de langerhans':'islote de langerhans','lobulillos hepaticos':'lobulillo','lobulillo hepatico':'lobulillo','conducto de wirsung':'wirsung','celulas de kupffer':'kupffer','celula de ito':'ito','hemisferios cerebrales':'cerebro','lobulos cerebrales':'lobulos','celula beta':'insulina','celula alfa':'glucagon','valvula mitral':'mitral','valvula tricuspide':'tricuspide','tejido hepatico':'hepatocitos'})[raw]||raw
+ const words=String(q).split(/\s+/)
+ if(typeof q!=='string'||!q)return []
  const found=[]
  for(const row of searchIndex){
    if(!words.every(word=>row.words.includes(word)))continue
-   const score=(row.name===q?0:row.name.startsWith(q)?10:row.name.includes(q)?20:row.words.includes(q)?30:40)+row.weight
+   const relatedName=row.target[1]===49&&q==='wirsung'||row.target[1]===32&&q==='lobulos'
+   const score=(row.name===q?0:row.name.startsWith(q)?10:row.name.includes(q)?20:row.words.includes(q)?30:40)+row.weight-(relatedName?4:0)
    found.push({...row,score})
  }
  return found.sort((a,b)=>a.score-b.score).slice(0,22)
@@ -349,11 +413,12 @@ document.addEventListener('keydown',e=>{
  }
  if(e.key==='/'&&e.target!==$search){e.preventDefault();widen(false);$search.focus();$search.select()}
 })
-window.addEventListener('popstate',()=>go(...readLocation(),false))
-go(...readLocation(),false)
+window.addEventListener('popstate',openLocation)
+openLocation()
 import('./visor.js').then(({viewer})=>{
  model=viewer(choose);loadView()
 }).catch(err=>{
+ $('stage').setAttribute('aria-busy','false')
  $('status').textContent='Vista de lectura'
  $('failure').textContent='Necesitas WebGL 2 para girar el modelo. Puedes seguir estudiando con las fichas.'
  $('failure').hidden=false
